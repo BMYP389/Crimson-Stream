@@ -553,7 +553,7 @@
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Publish To</label>
                 <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-dark-raised/90 rounded-xl">
                   <button type="button" id="destTabMain" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
-                    P389 (catalog.json)
+                    P389 (music.json)
                   </button>
                   <button type="button" id="destTabVarious" class="py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-dark-raised text-cobalt-600 dark:text-cobalt-300 shadow-sm transition-all">
                     Various Artists (various-artists.json)
@@ -634,7 +634,7 @@
                 </div>
                 <div class="flex items-start gap-2.5">
                   <span class="w-5 h-5 rounded-full bg-cobalt-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
-                  <span>Export your <code class="bg-slate-100 dark:bg-dark-raised/90 px-1 rounded">catalog.json</code> in <strong>Share &amp; Publish</strong> and deploy this single HTML file so anyone can stream your music.</span>
+                  <span>Open <strong>Share &amp; Publish</strong> and click <strong>Publish to site</strong>. It writes <code class="bg-slate-100 dark:bg-dark-raised/90 px-1 rounded">music.json</code> and any new cover images into the project folder. Commit and push them in GitHub Desktop to go live.</span>
                 </div>
               </div>
             </div>
@@ -709,8 +709,8 @@
             <!-- Export / Import Catalog Card -->
             <div id="publishExportCard" class="lg:col-span-2 bg-white dark:bg-dark-panel rounded-2xl border border-slate-200 dark:border-dark-line dark:border-white/10 shadow-sm p-6 flex flex-col gap-4">
               <div class="max-w-3xl">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Publish Listener-Only Site</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Download a locked Listener-Only <code class="bg-slate-100 dark:bg-dark-raised/90 px-1 rounded">index.html</code> alongside your <code class="bg-slate-100 dark:bg-dark-raised/90 px-1 rounded">catalog.json</code> so visitors can only stream your music.</p>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Publish to the Live Site</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Click <strong>Publish to site</strong> to write <code class="bg-slate-100 dark:bg-dark-raised/90 px-1 rounded">music.json</code> and any new cover images into this project folder. Then commit and push them in GitHub Desktop. The GitHub Actions workflow builds and deploys the site.</p>
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <button type="button" id="exportPublicHtmlBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white transition-colors">
@@ -721,9 +721,9 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="laptop" class="lucide lucide-laptop w-4 h-4"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                   <span>Download studio.html (Artist Studio)</span>
                 </button>
-                <button type="button" id="exportCatalogBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-cobalt-50 hover:bg-cobalt-100 dark:bg-cobalt-500/20 text-cobalt-700 dark:text-cobalt-300 border border-cobalt-200 transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-                  <span>Download catalog.json</span>
+                <button type="button" id="publishSiteBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white shadow-sm shadow-cobalt-600/25 transition-colors disabled:opacity-60">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload-cloud" class="lucide lucide-upload-cloud w-4 h-4"><path d="M12 13v8"></path><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="m8 17 4-4 4 4"></path></svg>
+                  <span>Publish to site (writes music.json)</span>
                 </button>
                 <button type="button" id="saveBackupBtn" title="Write a copy of your data into the backups folder" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 transition-colors disabled:opacity-60">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" class="lucide lucide-save w-4 h-4"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>
@@ -732,7 +732,7 @@
                 <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-dark-raised/90 hover:bg-slate-200 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" class="lucide lucide-upload w-4 h-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
                   <span>Import JSON or backup</span>
-                  <input type="file" id="importCatalogInput" accept=".json,application/json" class="hidden" title="Choose catalog.json or a backup file from the backups folder">
+                  <input type="file" id="importCatalogInput" accept=".json,application/json" class="hidden" title="Choose a backup file from the backups folder, or an older catalog JSON">
                 </label>
               </div>
             </div>
@@ -3407,9 +3407,10 @@
       let duration = 180;
 
       const urlVal = document.getElementById('audioUrlInput').value.trim();
-      if (urlVal && urlVal.startsWith('https://')) {
+      if (urlVal && (urlVal.startsWith('https://') || urlVal.startsWith('http://'))) {
         audioType = 'url';
         audioUrl = urlVal;
+        duration = await readAudioDuration(urlVal);
       }
 
       const newTrack = {
@@ -3442,7 +3443,11 @@
 
       renderAll();
       switchView(uploadTarget === 'various' ? 'various' : 'home');
-      showToast(`"${title}" published to ${uploadTarget === 'various' ? 'Various Artists' : 'P389'}!`);
+      if (uploadTarget === 'various') {
+        showToast(`"${title}" added to Various Artists.`);
+      } else {
+        showToast(`"${title}" added. Open Share & Publish and click Publish to site to go live.`);
+      }
     });
 
 
@@ -3511,7 +3516,7 @@
         cloneIcons.replaceWith(inlineIcons);
       }
       const exportBody = clone.querySelector('body');
-      // A listener page loads catalog.json and various-artists.json from its own folder,
+      // A listener page loads music.json and various-artists.json from its own folder,
       // so new tracks show up without a new export.
       if (exportBody && !listenerOnly) {
         const catalogTag = document.createElement('script');
@@ -3679,25 +3684,141 @@
       }
     });
 
-    on('exportCatalogBtn', 'click', async () => {
-      const optimizedTracks = await Promise.all(state.tracks.map(async (t) => ({
-        ...t,
-        cover: await compressCoverDataUrl(t.cover)
-      })));
-      state.tracks = optimizedTracks;
-      saveState();
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'catalog.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Exported catalog.json');
-    });
+    // ==================== PUBLISH TO SITE (music.json) ====================
+    // Read the length of a hosted audio file, so music.json gets a real duration.
+    function readAudioDuration(url) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const audio = new Audio();
+        const finish = (value) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          audio.removeAttribute('src');
+          resolve(value);
+        };
+        const timer = setTimeout(() => finish(180), 5000);
+        audio.preload = 'metadata';
+        audio.onloadedmetadata = () => {
+          const length = Math.round(audio.duration);
+          finish(Number.isFinite(length) && length > 0 ? length : 180);
+        };
+        audio.onerror = () => finish(180);
+        audio.src = url;
+      });
+    }
+
+    // Turn the studio state into music.json (artist + tracks) and the list of new
+    // cover image files to write into covers/tracks/.
+    function buildMusicPayload() {
+      const covers = [];
+      const tracks = state.tracks.map((track) => {
+        let cover = track.cover;
+        if (!cover || (typeof cover === 'string' && cover.startsWith('preset:'))) {
+          cover = DEFAULT_COVER;
+        } else if (typeof cover === 'string' && cover.startsWith('data:image/')) {
+          const match = /^data:image\/(jpeg|jpg|png|webp);base64,/i.exec(cover);
+          const ext = match ? (match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase()) : 'jpg';
+          const safeId = String(track.id || ('trk-' + Date.now())).replace(/[^A-Za-z0-9._-]/g, '') || ('trk-' + Date.now());
+          const coverPath = 'covers/tracks/' + safeId + '.' + ext;
+          covers.push({ path: coverPath, dataUrl: cover });
+          cover = coverPath;
+        }
+        return {
+          id: track.id,
+          title: track.title,
+          album: track.album || 'Singles',
+          genre: track.genre || 'Electronic',
+          duration: Math.round(Number(track.duration) || 0),
+          cover,
+          audioType: 'url',
+          audioUrl: track.audioUrl || ''
+        };
+      });
+      const music = {
+        artist: {
+          name: (state.profile && state.profile.name) || 'P389',
+          bio: (state.profile && state.profile.bio) || ''
+        },
+        tracks
+      };
+      return { music, covers };
+    }
+
+    // Fallback when the local studio server is not there: download the files.
+    function downloadPublishFiles(music, covers) {
+      const save = (blob, name) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+      save(new Blob([JSON.stringify(music, null, 2) + '\n'], { type: 'application/json' }), 'music.json');
+      covers.forEach((cover) => {
+        const match = /^data:image\/[a-z]+;base64,(.+)$/i.exec(cover.dataUrl);
+        if (!match) return;
+        const binary = atob(match[1]);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        save(new Blob([bytes], { type: 'image/jpeg' }), cover.path.split('/').pop());
+      });
+    }
+
+    async function publishSite() {
+      const { music, covers } = buildMusicPayload();
+      if (!music.tracks.length) {
+        showToast('No tracks to publish');
+        return;
+      }
+      if (!music.artist.bio) {
+        music.artist.bio = 'Original tracks, demos, and releases — hosted and streamed directly.';
+      }
+      const bad = music.tracks.filter((t) => !/^https?:\/\//.test(t.audioUrl) || !t.duration);
+      if (bad.length) {
+        showToast('Every track needs a public https audio URL before publishing');
+        return;
+      }
+      const btn = document.getElementById('publishSiteBtn');
+      if (btn) btn.disabled = true;
+      try {
+        let res = null;
+        try {
+          res = await fetch('__publish', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ music, covers })
+          });
+        } catch (networkError) {
+          res = null;
+        }
+        if (!res) {
+          downloadPublishFiles(music, covers);
+          showToast('Downloaded music.json and cover images. Move them into the project folder, then push in GitHub Desktop.');
+          return;
+        }
+        const info = await res.json().catch(() => ({}));
+        if (!res.ok || !info.ok) {
+          showToast('Publish failed: ' + (info.error || ('HTTP ' + res.status)));
+          return;
+        }
+        // Keep the studio view in step with the file: new covers are files now.
+        state.tracks.forEach((track) => {
+          const saved = covers.find((c) => c.dataUrl === track.cover);
+          if (saved) track.cover = saved.path;
+        });
+        saveState();
+        renderAll();
+        showToast('music.json saved' + (covers.length ? ' with ' + covers.length + ' cover image(s)' : '') + '. Push it in GitHub Desktop.');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    on('publishSiteBtn', 'click', publishSite);
     on('importCatalogInput', 'change', (e) => {
       const file = e.target.files[0];
       if (!file) return;

@@ -9,6 +9,7 @@ const { spawn } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BACKUP_DIR = path.join(ROOT, 'backups');
 const MAX_BACKUP_BYTES = 25 * 1024 * 1024;
+const MAX_PUBLISH_BYTES = 20 * 1024 * 1024;
 const KEEP_BACKUPS = 20;
 const WANTED_PORT = Number(process.env.PORT);
 const START_PORT = Number.isInteger(WANTED_PORT) && WANTED_PORT > 0 ? WANTED_PORT : 4321;
@@ -104,6 +105,110 @@ function saveBackup(req, res) {
   });
 }
 
+// Publish from the studio: write music.json and any new cover images into the
+// project folder, so the artist can push them with GitHub Desktop.
+const COVER_PATH = /^covers\/(?:tracks\/)?[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/;
+
+function isText(value) {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function savePublish(req, res) {
+  if (!isLocalCaller(req)) return json(res, 403, { ok: false, error: 'this address may not write site files' });
+  const chunks = [];
+  let size = 0;
+  let tooBig = false;
+  req.on('data', (chunk) => {
+    if (tooBig) return;
+    size += chunk.length;
+    if (size > MAX_PUBLISH_BYTES) {
+      tooBig = true;
+      chunks.length = 0;
+      return;
+    }
+    chunks.push(chunk);
+  });
+  req.on('end', () => {
+    if (tooBig) return json(res, 413, { ok: false, error: 'the publish data is larger than 20 MB' });
+    let data;
+    try {
+      data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    } catch {
+      return json(res, 400, { ok: false, error: 'the body is not JSON' });
+    }
+    const music = data && data.music;
+    if (!music || !music.artist || !isText(music.artist.name) || !isText(music.artist.bio)) {
+      return json(res, 400, { ok: false, error: 'music needs an artist name and bio' });
+    }
+    if (!Array.isArray(music.tracks) || music.tracks.length === 0) {
+      return json(res, 400, { ok: false, error: 'music needs at least one track' });
+    }
+    const ids = new Set();
+    for (const track of music.tracks) {
+      if (!track || !isText(track.id) || !isText(track.title) || !isText(track.album) || !isText(track.genre)) {
+        return json(res, 400, { ok: false, error: 'a track is missing its id, title, album or genre' });
+      }
+      if (ids.has(track.id)) return json(res, 400, { ok: false, error: 'a track id is used more than once: ' + track.id });
+      ids.add(track.id);
+      if (typeof track.duration !== 'number' || !Number.isFinite(track.duration) || track.duration <= 0) {
+        return json(res, 400, { ok: false, error: 'track ' + track.id + ' needs a duration above 0' });
+      }
+      if (track.audioType !== 'url' || !isText(track.audioUrl) || !/^https?:\/\//.test(track.audioUrl)) {
+        return json(res, 400, { ok: false, error: 'track ' + track.id + ' needs a public http(s) audio URL' });
+      }
+      if (!isText(track.cover) || !COVER_PATH.test(track.cover)) {
+        return json(res, 400, { ok: false, error: 'track ' + track.id + ' needs a cover path under covers/' });
+      }
+    }
+    const pending = new Map();
+    for (const cover of Array.isArray(data.covers) ? data.covers : []) {
+      if (!cover || !COVER_PATH.test(cover.path || '')) {
+        return json(res, 400, { ok: false, error: 'a cover path is not allowed' });
+      }
+      const match = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(cover.dataUrl || ''));
+      if (!match) return json(res, 400, { ok: false, error: 'a cover image is not a valid picture' });
+      const bytes = Buffer.from(match[2], 'base64');
+      if (bytes.length === 0 || bytes.length > 6 * 1024 * 1024) {
+        return json(res, 400, { ok: false, error: 'a cover image is empty or larger than 6 MB' });
+      }
+      pending.set(cover.path, bytes);
+    }
+    for (const track of music.tracks) {
+      if (!pending.has(track.cover) && !fs.existsSync(path.join(ROOT, track.cover))) {
+        return json(res, 400, { ok: false, error: 'cover file not found and not uploaded: ' + track.cover });
+      }
+    }
+    try {
+      const written = [];
+      for (const [rel, bytes] of pending) {
+        const file = path.resolve(ROOT, rel);
+        if (!file.startsWith(ROOT + path.sep)) return json(res, 400, { ok: false, error: 'bad cover path' });
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, bytes);
+        written.push(rel);
+      }
+      const clean = {
+        artist: { name: music.artist.name.trim(), bio: music.artist.bio.trim() },
+        tracks: music.tracks.map((t) => ({
+          id: t.id,
+          title: t.title,
+          album: t.album,
+          genre: t.genre,
+          duration: Math.round(t.duration),
+          cover: t.cover,
+          audioType: 'url',
+          audioUrl: t.audioUrl
+        }))
+      };
+      fs.writeFileSync(path.join(ROOT, 'music.json'), JSON.stringify(clean, null, 2) + '\n');
+      json(res, 200, { ok: true, file: 'music.json', tracks: clean.tracks.length, covers: written });
+    } catch (err) {
+      console.error('publish failed:', err.message);
+      json(res, 500, { ok: false, error: 'the files could not be written' });
+    }
+  });
+}
+
 function notFound(res) {
   const page = path.join(ROOT, '404.html');
   if (fs.existsSync(page)) return send(res, 404, page);
@@ -150,6 +255,13 @@ function listen(port, triesLeft) {
         return res.end();
       }
       return saveBackup(req, res);
+    }
+    if (pathname === '/__publish') {
+      if (req.method !== 'POST') {
+        res.writeHead(405, { Allow: 'POST' });
+        return res.end();
+      }
+      return savePublish(req, res);
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD, POST' });
