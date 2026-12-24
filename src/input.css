@@ -842,3 +842,39 @@
     html.dark ::-webkit-scrollbar-thumb:hover {
       background: #BE123C;
     }
+
+/* Metallic blue play buttons (trial look).
+   To switch back to the plain blue buttons, remove "metallic-play" from the
+   <html> tag in studio.html, then run npm run css && npm run build. */
+html.metallic-play #heroPlayAllBtn,
+html.metallic-play #playPauseBtn,
+html.metallic-play #cinemaPlayPauseBtn,
+html.metallic-play [data-album-play],
+html.metallic-play [data-play-pl] {
+  color: #ffffff;
+  background-color: #1d4ed8;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 32%, rgba(255, 255, 255, 0) 55%, rgba(3, 15, 45, 0.26) 100%),
+    linear-gradient(180deg, #3f88f0 0%, #2563eb 46%, #1a49bd 78%, #113377 100%);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(219, 234, 254, 0.35),
+    inset 0 -2px 4px rgba(2, 12, 35, 0.5),
+    0 6px 18px rgba(29, 78, 216, 0.45);
+  text-shadow: 0 1px 1px rgba(3, 15, 45, 0.6);
+}
+html.metallic-play #heroPlayAllBtn:hover,
+html.metallic-play #playPauseBtn:hover,
+html.metallic-play #cinemaPlayPauseBtn:hover,
+html.metallic-play [data-album-play]:hover,
+html.metallic-play [data-play-pl]:hover {
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 55%, rgba(3, 15, 45, 0.2) 100%),
+    linear-gradient(180deg, #539af5 0%, #3271ee 46%, #2356cf 78%, #163d8b 100%);
+  filter: brightness(1.03);
+}
+html.metallic-play #playPauseBtn:hover,
+html.metallic-play #cinemaPlayPauseBtn:hover {
+  transform: scale(1.06);
+}
