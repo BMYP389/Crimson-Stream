@@ -643,6 +643,15 @@
           <label for="playlistDescInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Description</label>
           <input type="text" id="playlistDescInput" placeholder="Chill electronic &amp; instrumental cuts" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white placeholder-slate-400 focus:border-cobalt-500 text-sm outline-none">
         </div>
+        <div class="relative">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Tracks</label>
+          <button type="button" id="playlistTracksToggle" aria-expanded="false" aria-controls="playlistTracksPanel" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
+            <span id="playlistTracksLabel" class="truncate text-slate-400">Choose tracks...</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-400"></i>
+          </button>
+          <div id="playlistTracksPanel" class="hidden absolute z-20 mt-1 w-full max-h-52 overflow-y-auto rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-panel shadow-lg p-1.5 space-y-0.5"></div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Tick one or more tracks to add to this playlist.</p>
+        </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" class="close-modal px-4 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-dark-raised/90" data-modal="playlistModal">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white">Create</button>
@@ -797,6 +806,7 @@
     let searchQuery = '';
     let activeGenre = 'All';
     let activeAlbum = null;
+    let activePlaylistId = null;
 
     // Player state
     let currentTrackId = state.tracks[0]?.id || null;
@@ -905,6 +915,11 @@
     }
 
     function getActiveTrackPool() {
+      if (activePlaylistId) {
+        const pl = state.playlists.find(p => p.id === activePlaylistId);
+        const tracks = pl ? pl.trackIds.map(id => findTrackById(id)).filter(Boolean) : [];
+        if (tracks.length > 0) return tracks;
+      }
       return state.tracks;
     }
 
@@ -1485,9 +1500,7 @@
                 <i data-lucide="heart" class="w-4 h-4 ${track.liked ? 'fill-current' : ''}"></i>
               </button>
               <button type="button" data-action="share" data-id="${track.id}" aria-label="Share ${escapeHtml(track.title)}" title="Share track" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="share-2" class="w-4 h-4"></i></button>
-              <button type="button" data-action="add-playlist" data-id="${track.id}" aria-label="Add ${escapeHtml(track.title)} to playlist" title="Add to playlist" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition">
-                <i data-lucide="list-plus" class="w-4 h-4"></i>
-              </button>
+                            ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="add-playlist" data-id="${track.id}" aria-label="Add ${escapeHtml(track.title)} to playlist" title="Add to playlist" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="list-plus" class="w-4 h-4"></i></button>` : ''}
               ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="edit" data-id="${track.id}" aria-label="Edit ${escapeHtml(track.title)}" title="Edit track & URL" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>` : ''}
               <span class="text-xs text-slate-500 dark:text-slate-400 w-9 text-right tabular-nums">${formatTime(track.duration)}</span>
             </div>
@@ -1500,7 +1513,7 @@
           e.stopPropagation();
           const action = btn.getAttribute('data-action');
           const id = btn.getAttribute('data-id');
-          if (action === 'play') playTrackById(id);
+          if (action === 'play') { activePlaylistId = null; playTrackById(id); }
           else if (action === 'like') toggleLike(id);
           else if (action === 'share') shareTrack(id);
           else if (action === 'add-playlist') openAddToPlaylistModal(id);
@@ -1739,7 +1752,7 @@
               <i data-lucide="list-music" class="w-6 h-6"></i>
             </div>
             <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">No playlists yet</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Create a playlist to organize your uploaded music.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${artistMode && !PUBLIC_LISTENER_ONLY ? 'Create a playlist to organize your uploaded music.' : 'No playlists have been published yet.'}</p>
           </div>
         `;
         if (window.lucide) lucide.createIcons();
@@ -1770,7 +1783,7 @@
             <div class="border-t border-slate-100 dark:border-dark-line pt-3 space-y-1.5">
               ${tracks.length === 0 ? '<div class="text-xs text-slate-400 italic">No tracks yet — add from Listen view.</div>' : tracks.slice(0, 4).map(t => `
                 <div class="flex items-center justify-between text-xs py-1">
-                  <button type="button" data-pl-play-trk="${t.id}" class="font-medium text-slate-700 dark:text-slate-200 hover:text-cobalt-600 truncate text-left">${escapeHtml(t.title)}</button>
+                  <button type="button" data-pl-play-trk="${t.id}" data-pl-id="${pl.id}" class="font-medium text-slate-700 dark:text-slate-200 hover:text-cobalt-600 truncate text-left">${escapeHtml(t.title)}</button>
                   <span class="text-slate-400 tabular-nums ml-2">${formatTime(t.duration)}</span>
                 </div>
               `).join('')}
@@ -1783,16 +1796,20 @@
         btn.addEventListener('click', () => {
           const pl = state.playlists.find(p => p.id === btn.getAttribute('data-play-pl'));
           if (pl && pl.trackIds.length > 0) {
+            activePlaylistId = pl.id;
             currentTrackId = null;
             playTrackById(pl.trackIds[0]);
           } else {
-            showToast('Add tracks to this playlist first');
+            showToast(artistMode && !PUBLIC_LISTENER_ONLY ? 'Add tracks to this playlist first' : 'This playlist has no tracks yet');
           }
         });
       });
 
       grid.querySelectorAll('[data-pl-play-trk]').forEach(btn => {
-        btn.addEventListener('click', () => playTrackById(btn.getAttribute('data-pl-play-trk')));
+        btn.addEventListener('click', () => {
+          activePlaylistId = btn.getAttribute('data-pl-id') || null;
+          playTrackById(btn.getAttribute('data-pl-play-trk'));
+        });
       });
 
       grid.querySelectorAll('[data-download-m3u]').forEach(btn => {
@@ -1940,7 +1957,7 @@
         setDisp('mobileModeBtn', 'none');
         setDisp('navShareBtn', 'none');
         setDisp('mobileNavShareBtn', 'none');
-        setDisp('createPlaylistPageBtn', '');
+        setDisp('createPlaylistPageBtn', 'none');
         setDisp('publishExportCard', 'none');
         setHeaderUpload(false);
         setText('brandSubtitle', 'Official Streaming Platform');
@@ -1954,6 +1971,7 @@
         setDisp('mobileNavUploadBtn', '');
         setDisp('navShareBtn', '');
         setDisp('mobileNavShareBtn', '');
+        setDisp('createPlaylistPageBtn', '');
         setDisp('publishExportCard', '');
         setHeaderUpload(true);
         setDisp('editProfileBtn', '');
@@ -1965,6 +1983,7 @@
         setDisp('mobileNavUploadBtn', 'none');
         setDisp('navShareBtn', 'none');
         setDisp('mobileNavShareBtn', 'none');
+        setDisp('createPlaylistPageBtn', 'none');
         setDisp('publishExportCard', 'none');
         setHeaderUpload(false);
         setDisp('editProfileBtn', 'none');
@@ -2121,6 +2140,7 @@
     // Hero buttons
     document.getElementById('heroPlayAllBtn').addEventListener('click', () => {
       if (state.tracks.length > 0) {
+        activePlaylistId = null;
         currentTrackId = null;
         playTrackById(state.tracks[0].id);
       }
@@ -2131,6 +2151,7 @@
       const shuffleBtn = document.getElementById('shuffleBtn');
       if (shuffleBtn) shuffleBtn.className = 'hidden sm:inline-flex transition-colors text-cobalt-600';
       const pick = state.tracks[Math.floor(Math.random() * state.tracks.length)];
+      activePlaylistId = null;
       currentTrackId = null;
       playTrackById(pick.id);
       showToast('Shuffle on');
@@ -2139,48 +2160,121 @@
 
 
     // Create Playlist
+    function updatePlaylistTracksLabel() {
+      const label = document.getElementById('playlistTracksLabel');
+      const panel = document.getElementById('playlistTracksPanel');
+      if (!label || !panel) return;
+      const checked = [...panel.querySelectorAll('input[type="checkbox"]:checked')];
+      if (checked.length === 0) {
+        label.textContent = 'Choose tracks...';
+        label.className = 'truncate text-slate-400';
+      } else {
+        label.textContent = checked.length === 1 ? '1 track selected' : `${checked.length} tracks selected`;
+        label.className = 'truncate';
+      }
+    }
+
+    function closePlaylistTrackPicker() {
+      const panel = document.getElementById('playlistTracksPanel');
+      const toggle = document.getElementById('playlistTracksToggle');
+      if (panel) panel.classList.add('hidden');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderPlaylistTrackPicker() {
+      const panel = document.getElementById('playlistTracksPanel');
+      if (!panel) return;
+      if (state.tracks.length === 0) {
+        panel.innerHTML = '<div class="px-3 py-2 text-xs text-slate-400">No tracks yet. Add tracks in Upload first.</div>';
+      } else {
+        panel.innerHTML = state.tracks.map(t => `
+          <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-dark-raised/60 cursor-pointer">
+            <input type="checkbox" value="${escapeHtml(t.id)}" class="playlist-track-check accent-cobalt-600 w-4 h-4 shrink-0">
+            <span class="min-w-0">
+              <span class="block text-xs font-medium text-slate-900 dark:text-white truncate">${escapeHtml(t.title)}</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.artist || state.profile.name)}${t.album ? ' • ' + escapeHtml(t.album) : ''}</span>
+            </span>
+          </label>
+        `).join('');
+        panel.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', updatePlaylistTracksLabel));
+      }
+      updatePlaylistTracksLabel();
+    }
+
+    const playlistTracksToggle = document.getElementById('playlistTracksToggle');
+    if (playlistTracksToggle) {
+      playlistTracksToggle.addEventListener('click', () => {
+        const panel = document.getElementById('playlistTracksPanel');
+        if (!panel) return;
+        const open = panel.classList.toggle('hidden') === false;
+        playlistTracksToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const toggle = document.getElementById('playlistTracksToggle');
+      const panel = document.getElementById('playlistTracksPanel');
+      if (!toggle || !panel || panel.classList.contains('hidden')) return;
+      if (toggle.contains(e.target) || panel.contains(e.target)) return;
+      closePlaylistTrackPicker();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePlaylistTrackPicker();
+    });
+
     const openNewPlaylist = () => {
       document.getElementById('playlistNameInput').value = '';
       document.getElementById('playlistDescInput').value = '';
+      renderPlaylistTrackPicker();
+      closePlaylistTrackPicker();
       openModal('playlistModal');
     };
-    document.getElementById('createPlaylistPageBtn').addEventListener('click', openNewPlaylist);
-    document.getElementById('quickCreatePlaylistForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('quickPlaylistNameInput');
-      const name = input.value.trim();
-      if (!name || !pendingTrackIdForPlaylist) return;
-      const newPl = {
-        id: 'pl-' + Date.now(),
-        name,
-        description: 'Custom listener playlist',
-        trackIds: [pendingTrackIdForPlaylist]
-      };
-      state.playlists.push(newPl);
-      saveState();
-      input.value = '';
-      renderPlaylists();
-      renderSidebarPlaylists();
-      closeModal('addToPlaylistModal');
-      showToast(`Added to "${name}"`);
-    });
+    const createPlaylistPageBtn = document.getElementById('createPlaylistPageBtn');
+    if (createPlaylistPageBtn) createPlaylistPageBtn.addEventListener('click', openNewPlaylist);
 
-    document.getElementById('playlistForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('playlistNameInput').value.trim();
-      if (!name) return;
-      state.playlists.push({
-        id: 'pl-' + Date.now(),
-        name,
-        description: document.getElementById('playlistDescInput').value.trim(),
-        trackIds: []
+    const quickCreatePlaylistForm = document.getElementById('quickCreatePlaylistForm');
+    if (quickCreatePlaylistForm) {
+      quickCreatePlaylistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('quickPlaylistNameInput');
+        const name = input.value.trim();
+        if (!name || !pendingTrackIdForPlaylist) return;
+        const newPl = {
+          id: 'pl-' + Date.now(),
+          name,
+          description: 'Custom listener playlist',
+          trackIds: [pendingTrackIdForPlaylist]
+        };
+        state.playlists.push(newPl);
+        saveState();
+        input.value = '';
+        renderPlaylists();
+        renderSidebarPlaylists();
+        closeModal('addToPlaylistModal');
+        showToast(`Added to "${name}"`);
       });
-      saveState();
-      renderPlaylists();
-      renderSidebarPlaylists();
-      closeModal('playlistModal');
-      showToast(`Created "${name}"`);
-    });
+    }
+
+    const playlistFormEl = document.getElementById('playlistForm');
+    if (playlistFormEl) {
+      playlistFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('playlistNameInput').value.trim();
+        if (!name) return;
+        const trackIds = [...document.querySelectorAll('#playlistTracksPanel input[type="checkbox"]:checked')].map(cb => cb.value);
+        state.playlists.push({
+          id: 'pl-' + Date.now(),
+          name,
+          description: document.getElementById('playlistDescInput').value.trim(),
+          trackIds
+        });
+        saveState();
+        renderPlaylists();
+        renderSidebarPlaylists();
+        closePlaylistTrackPicker();
+        closeModal('playlistModal');
+        showToast(trackIds.length ? `Created "${name}" with ${trackIds.length} track${trackIds.length === 1 ? '' : 's'}` : `Created "${name}"`);
+      });
+    }
 
     // Player Controls
     document.getElementById('playPauseBtn').addEventListener('click', () => {
@@ -2341,8 +2435,9 @@
       if (embeddedCatalog && Array.isArray(embeddedCatalog.tracks)) {
         const localPlaylists = Array.isArray(state.playlists) ? state.playlists : [];
         const embeddedPlaylists = Array.isArray(embeddedCatalog.playlists) ? embeddedCatalog.playlists : [];
-        const mergedIds = new Set(embeddedPlaylists.map(p => p.id));
-        state = { ...embeddedCatalog, playlists: [...embeddedPlaylists, ...localPlaylists.filter(p => !mergedIds.has(p.id))] };
+        const localIds = new Set(localPlaylists.map(p => p.id));
+        const playlists = PUBLIC_LISTENER_ONLY ? embeddedPlaylists : [...localPlaylists, ...embeddedPlaylists.filter(p => !localIds.has(p.id))];
+        state = { ...embeddedCatalog, playlists };
         currentTrackId = state.tracks[0]?.id || null;
         renderAll();
         openSharedTrackFromUrl();
@@ -2361,8 +2456,8 @@
           if (parsed && Array.isArray(parsed.tracks)) {
             const localPlaylists = Array.isArray(state.playlists) ? state.playlists : [];
             const hostedPlaylists = Array.isArray(parsed.playlists) ? parsed.playlists : [];
-            const mergedIds = new Set(hostedPlaylists.map(p => p.id));
-            const combinedPlaylists = [...hostedPlaylists, ...localPlaylists.filter(p => !mergedIds.has(p.id))];
+            const localIds = new Set(localPlaylists.map(p => p.id));
+            const combinedPlaylists = PUBLIC_LISTENER_ONLY ? hostedPlaylists : [...localPlaylists, ...hostedPlaylists.filter(p => !localIds.has(p.id))];
             // music.json names the artist block "artist"; the page reads "profile".
             state = { ...parsed, profile: parsed.artist, playlists: combinedPlaylists };
             currentTrackId = state.tracks[0]?.id || null;
@@ -2637,6 +2732,8 @@
   "#emptyUploadBtn",
   "#profileModal",
   "#editTrackModal",
+  "#playlistModal",
+  "#addToPlaylistModal",
   "script#adminScript",
   "script#adminParts"
 ]
@@ -3158,12 +3255,20 @@
           audioUrl: track.audioUrl || ''
         };
       });
+      const trackIds = new Set(tracks.map((t) => t.id));
+      const playlists = (Array.isArray(state.playlists) ? state.playlists : []).map((pl) => ({
+        id: String(pl.id || ''),
+        name: String(pl.name || '').trim(),
+        description: String(pl.description || '').trim(),
+        trackIds: (Array.isArray(pl.trackIds) ? pl.trackIds : []).filter((id) => trackIds.has(id))
+      })).filter((pl) => pl.id && pl.name);
       const music = {
         artist: {
           name: (state.profile && state.profile.name) || 'P389',
           bio: (state.profile && state.profile.bio) || ''
         },
-        tracks
+        tracks,
+        playlists
       };
       return { music, covers };
     }

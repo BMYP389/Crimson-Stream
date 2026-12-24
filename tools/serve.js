@@ -160,6 +160,26 @@ function savePublish(req, res) {
         return json(res, 400, { ok: false, error: 'track ' + track.id + ' needs a cover path under covers/' });
       }
     }
+    if (music.playlists !== undefined && !Array.isArray(music.playlists)) {
+      return json(res, 400, { ok: false, error: 'music playlists must be a list' });
+    }
+    const playlistIds = new Set();
+    const cleanPlaylists = [];
+    for (const playlist of Array.isArray(music.playlists) ? music.playlists : []) {
+      if (!playlist || !isText(playlist.id) || !isText(playlist.name)) {
+        return json(res, 400, { ok: false, error: 'a playlist is missing its id or name' });
+      }
+      if (playlistIds.has(playlist.id)) return json(res, 400, { ok: false, error: 'a playlist id is used more than once: ' + playlist.id });
+      playlistIds.add(playlist.id);
+      cleanPlaylists.push({
+        id: playlist.id.trim(),
+        name: playlist.name.trim(),
+        description: typeof playlist.description === 'string' ? playlist.description.trim() : '',
+        trackIds: Array.isArray(playlist.trackIds)
+          ? playlist.trackIds.filter((id) => typeof id === 'string' && ids.has(id))
+          : []
+      });
+    }
     const pending = new Map();
     for (const cover of Array.isArray(data.covers) ? data.covers : []) {
       if (!cover || !COVER_PATH.test(cover.path || '')) {
@@ -198,7 +218,8 @@ function savePublish(req, res) {
           cover: t.cover,
           audioType: 'url',
           audioUrl: t.audioUrl
-        }))
+        })),
+        playlists: cleanPlaylists
       };
       fs.writeFileSync(path.join(ROOT, 'music.json'), JSON.stringify(clean, null, 2) + '\n');
       json(res, 200, { ok: true, file: 'music.json', tracks: clean.tracks.length, covers: written });
