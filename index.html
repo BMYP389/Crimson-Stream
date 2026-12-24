@@ -260,26 +260,16 @@
               </div>
             </div>
 
-            <!-- Table Header (Desktop) -->
-            <div class="hidden sm:grid grid-cols-12 gap-4 px-5 py-2.5 bg-slate-50 dark:bg-dark-raised/60 dark:bg-dark-raised/80 border-b border-slate-100 dark:border-dark-line dark:border-dark-line text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              <div class="col-span-1 text-center">#</div>
-              <div class="col-span-5">Title</div>
-              <div class="col-span-3">Album</div>
-              <div class="col-span-3 text-right">Duration</div>
-            </div>
-
-            <!-- Tracks Container -->
-            <div id="tracksList" tabindex="-1" class="space-y-0.5 p-1.5 outline-none"></div>
+            <!-- Tracks Card Grid -->
+            <div id="tracksList" tabindex="-1" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 p-4 sm:p-5 outline-none"></div>
 
             <!-- Empty State -->
             
-            <div id="tracksSkeleton" class="hidden p-3 space-y-2" aria-hidden="true">
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
-              <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-md animate-pulse bg-slate-200 dark:bg-white/10 shrink-0"></div><div class="flex-1 space-y-2"><div class="h-3 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/5 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div><div class="h-3 w-8 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
+            <div id="tracksSkeleton" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 p-4 sm:p-5" aria-hidden="true">
+              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="p-3 space-y-2"><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/2 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div></div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="p-3 space-y-2"><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/2 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div></div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="p-3 space-y-2"><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/2 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div></div>
+              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="p-3 space-y-2"><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div><div class="h-2.5 w-1/2 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div></div>
             </div>
             <div id="emptyTracksState" class="py-14 px-6 text-center">
               <div class="w-12 h-12 rounded-2xl bg-cobalt-50 dark:bg-cobalt-500/20 text-cobalt-600 dark:text-cobalt-300 flex items-center justify-center mx-auto mb-3">
@@ -697,16 +687,16 @@
     </div>
   </div>
 
-  <!-- Queue Drawer Modal -->
-  <div id="queueModal" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-xs flex justify-end">
-    <div class="bg-white dark:bg-dark-panel w-full max-w-sm h-full shadow-2xl border-l border-slate-200 dark:border-dark-line flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-dark-line flex items-center justify-between">
+  <!-- Up Next Modal: shows only the next track -->
+  <div id="queueModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-dark-panel rounded-2xl w-full max-w-sm shadow-xl border border-slate-200 dark:border-dark-line overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-dark-line flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Up Next</h3>
         <button type="button" class="close-modal text-slate-400 hover:text-slate-600 dark:text-slate-300 p-1" data-modal="queueModal">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
       </div>
-      <div id="queueList" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-2"></div>
+      <div id="queueList" class="p-2"></div>
     </div>
   </div>
 
@@ -1420,7 +1410,7 @@
         const section = byId("releasesSection");
         if (albums) { albums.classList.remove("hidden"); albums.classList.add("grid"); }
         if (section) section.classList.remove("hidden");
-        if (rows) rows.classList.remove("hidden");
+        if (rows) { rows.classList.remove("hidden"); rows.classList.add("grid"); }
       }, 250);
     }
     function hideSkeletons() {
@@ -1429,7 +1419,7 @@
       const albums = byId("albumsSkeleton");
       const rows = byId("tracksSkeleton");
       if (albums) { albums.classList.add("hidden"); albums.classList.remove("grid"); }
-      if (rows) rows.classList.add("hidden");
+      if (rows) { rows.classList.add("hidden"); rows.classList.remove("grid"); }
     }
 
     // A short line of text for the status region, so a screen reader hears the
@@ -1488,44 +1478,37 @@
       }
       empty.classList.add('hidden');
 
-      list.innerHTML = filtered.map((track, idx) => {
+      list.innerHTML = filtered.map(track => {
         const isCurrent = track.id === currentTrackId;
         const playingThis = isCurrent && isPlaying;
         return `
-          <div data-track-id="${track.id}" class="track-row group grid grid-cols-12 gap-3 sm:gap-4 px-2 sm:px-3 py-3 sm:py-3.5 items-center rounded-xl ${isCurrent ? 'is-current' : ''}">
-            <!-- Index / Play Button -->
-            <div class="col-span-2 sm:col-span-1 flex items-center justify-center">
-              <button type="button" data-action="play" data-id="${track.id}" aria-label="Play ${escapeHtml(track.title)}" title="Play ${escapeHtml(track.title)}" class="w-9 h-9 rounded-full flex items-center justify-center ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-500 dark:text-slate-400'} transition-colors">
-                ${playingThis
-                  ? '<span class="flex items-end gap-0.5 h-3.5"><span class="eq-bar w-0.5 h-full bg-cobalt-600 dark:bg-cobalt-300 rounded-full"></span><span class="eq-bar w-0.5 h-full bg-cobalt-600 dark:bg-cobalt-300 rounded-full"></span><span class="eq-bar w-0.5 h-full bg-cobalt-600 dark:bg-cobalt-300 rounded-full"></span></span>'
-                  : `<i data-lucide="play" class="w-4 h-4 fill-current ${isCurrent ? '' : 'hidden group-hover:block'}"></i><span class="text-sm font-medium tabular-nums ${isCurrent ? 'hidden' : 'group-hover:hidden'}">${idx + 1}</span>`
-                }
-              </button>
-            </div>
-
-            <!-- Cover & Title -->
-            <div class="col-span-7 sm:col-span-5 flex items-center gap-3 min-w-0">
-              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-100 dark:bg-dark-raised ${isCurrent ? 'ring-2 ring-cobalt-500/60' : ''}" />
-              <div class="min-w-0">
-                <div class="text-sm font-medium truncate ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(track.title)}</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(track.artist || state.profile.name)}</div>
+          <div data-track-id="${track.id}" class="track-row track-card group relative rounded-2xl overflow-hidden ${isCurrent ? 'is-current' : ''}">
+            <div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-dark-raised">
+              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-black/15 pointer-events-none"></div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-[10px] font-semibold text-white tabular-nums backdrop-blur-sm">${formatTime(track.duration)}</span>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <button type="button" data-action="play" data-track-play="${track.id}" data-id="${track.id}" aria-label="Play ${escapeHtml(track.title)}" title="Play ${escapeHtml(track.title)}" class="pointer-events-auto w-12 h-12 rounded-full bg-cool-500 hover:bg-cool-400 text-white flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition duration-200">
+                  ${playingThis
+                    ? '<span class="flex items-end gap-0.5 h-4"><span class="eq-bar w-0.5 h-full bg-white rounded-full"></span><span class="eq-bar w-0.5 h-full bg-white rounded-full"></span><span class="eq-bar w-0.5 h-full bg-white rounded-full"></span></span>'
+                    : '<i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>'}
+                </button>
               </div>
             </div>
-
-            <!-- Album -->
-            <div class="hidden sm:block sm:col-span-3 min-w-0">
-              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(track.album || 'Single')}</div>
-            </div>
-
-            <!-- Actions & Duration -->
-            <div class="col-span-3 flex items-center justify-end gap-1">
-              <button type="button" data-action="like" data-id="${track.id}" aria-label="Like ${escapeHtml(track.title)}" title="Like" class="p-1.5 rounded-lg ${track.liked ? 'text-cobalt-600' : 'text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100'} transition">
-                <i data-lucide="heart" class="w-4 h-4 ${track.liked ? 'fill-current' : ''}"></i>
-              </button>
-              <button type="button" data-action="share" data-id="${track.id}" aria-label="Share ${escapeHtml(track.title)}" title="Share track" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="share-2" class="w-4 h-4"></i></button>
-                            ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="add-playlist" data-id="${track.id}" aria-label="Add ${escapeHtml(track.title)} to playlist" title="Add to playlist" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="list-plus" class="w-4 h-4"></i></button>` : ''}
-              ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="edit" data-id="${track.id}" aria-label="Edit ${escapeHtml(track.title)}" title="Edit track & URL" class="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-cobalt-600 transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>` : ''}
-              <span class="text-xs text-slate-500 dark:text-slate-400 w-9 text-right tabular-nums">${formatTime(track.duration)}</span>
+            <div class="p-3">
+              <div class="text-sm font-semibold truncate ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(track.title)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${escapeHtml(track.artist || state.profile.name)}</div>
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(track.album || 'Single')}</span>
+                <div class="flex items-center gap-0.5 -mr-1 shrink-0">
+                  <button type="button" data-action="like" data-id="${track.id}" aria-label="Like ${escapeHtml(track.title)}" title="Like" class="p-1 rounded-lg ${track.liked ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-400 hover:text-cobalt-600 dark:hover:text-cobalt-300'} transition">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 ${track.liked ? 'fill-current' : ''}"></i>
+                  </button>
+                  <button type="button" data-action="share" data-id="${track.id}" aria-label="Share ${escapeHtml(track.title)}" title="Share track" class="p-1 rounded-lg text-slate-400 hover:text-cobalt-600 dark:hover:text-cobalt-300 transition"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
+                  ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="add-playlist" data-id="${track.id}" aria-label="Add ${escapeHtml(track.title)} to playlist" title="Add to playlist" class="p-1 rounded-lg text-slate-400 hover:text-cobalt-600 dark:hover:text-cobalt-300 transition"><i data-lucide="list-plus" class="w-3.5 h-3.5"></i></button>` : ''}
+                  ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-action="edit" data-id="${track.id}" aria-label="Edit ${escapeHtml(track.title)}" title="Edit track & URL" class="p-1 rounded-lg text-slate-400 hover:text-cobalt-600 dark:hover:text-cobalt-300 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>` : ''}
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -1924,22 +1907,40 @@
       const list = document.getElementById('queueList');
       const pool = getActiveTrackPool();
       if (pool.length === 0) {
-        list.innerHTML = '<div class="p-6 text-center text-xs text-slate-400">Your queue is empty. Upload a track to get started.</div>';
+        list.innerHTML = '<div class="p-5 text-center text-xs text-slate-500 dark:text-slate-400">Your queue is empty. Upload a track to get started.</div>';
         return;
       }
-      list.innerHTML = pool.map(t => {
-        const isCurrent = t.id === currentTrackId;
-        return `
-          <button type="button" data-q-id="${t.id}" class="w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors ${isCurrent ? 'bg-cobalt-50 hover:bg-cobalt-100 dark:bg-cobalt-500/20 dark:hover:bg-cobalt-500/30' : 'hover:bg-slate-50 dark:hover:bg-dark-raised/60 dark:bg-dark-raised/60'}">
-            <img src="${resolveCover(t.cover)}" alt="${escapeHtml(t.title)}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold truncate ${isCurrent ? 'text-cobalt-700 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(t.title)}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.album || 'Single')}</div>
+      if (shuffleOn && pool.length > 1) {
+        list.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-dark-raised/60">
+            <i data-lucide="shuffle" class="w-4 h-4 mt-0.5 shrink-0 text-cobalt-600 dark:text-cobalt-300"></i>
+            <div>
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Shuffle is on</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">The next track will be a random pick from the queue.</p>
             </div>
-            <span class="text-[11px] text-slate-400 tabular-nums">${formatTime(t.duration)}</span>
-          </button>
+          </div>
         `;
-      }).join('');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      const idx = pool.findIndex(t => t.id === currentTrackId);
+      let nextTrack;
+      if (idx === -1) nextTrack = pool[0];
+      else if (pool.length > 1) nextTrack = pool[(idx + 1) % pool.length];
+      if (!nextTrack) {
+        list.innerHTML = '<div class="p-5 text-center text-xs text-slate-500 dark:text-slate-400">No other tracks in the queue.</div>';
+        return;
+      }
+      list.innerHTML = `
+        <button type="button" data-q-id="${nextTrack.id}" aria-label="Play ${escapeHtml(nextTrack.title)}" class="w-full flex items-center gap-3 p-3 rounded-xl text-left hover:bg-slate-50 dark:hover:bg-dark-raised/60 dark:bg-dark-raised/60 transition-colors">
+          <img src="${resolveCover(nextTrack.cover)}" alt="${escapeHtml(nextTrack.title)} cover art" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-bold truncate text-slate-900 dark:text-white">${escapeHtml(nextTrack.title)}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(nextTrack.album || 'Single')}</div>
+          </div>
+          <span class="text-xs text-slate-400 tabular-nums">${formatTime(nextTrack.duration)}</span>
+        </button>
+      `;
 
       list.querySelectorAll('[data-q-id]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2552,6 +2553,11 @@
       openModal('queueModal');
     });
 
+    // Clicking the dimmed area closes the small queue popup.
+    document.getElementById('queueModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal('queueModal');
+    });
+
     let tailwindCssPromise = null;
     function ensureTailwindCss() {
       // An exported copy already carries the stylesheet inline.
@@ -2838,8 +2844,12 @@
       updateProgressUI();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !document.getElementById('cinemaModal').classList.contains('hidden')) {
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('cinemaModal').classList.contains('hidden')) {
         closeCinemaMode();
+      }
+      if (!document.getElementById('queueModal').classList.contains('hidden')) {
+        closeModal('queueModal');
       }
     });
 

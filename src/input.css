@@ -271,6 +271,41 @@
       box-shadow: 0 0 8px rgba(190, 18, 60, 0.45);
     }
 
+    /* Track cards: album art on top, play overlay on hover and a compact
+       footer. The current card keeps the progress line along its bottom edge. */
+    .track-card {
+      background-color: #FCF8F9;
+      border: 1px solid #DCC6CC;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    html.dark .track-card {
+      background-color: rgba(30, 16, 21, 0.82);
+      border-color: rgba(255, 190, 200, 0.12);
+    }
+    @media (hover: hover) {
+      .track-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(190, 18, 60, 0.55);
+        box-shadow: 0 10px 28px rgba(190, 18, 60, 0.16);
+        background-color: #F6E8EC;
+      }
+      html.dark .track-card:hover {
+        border-color: rgba(244, 63, 94, 0.65);
+        box-shadow: 0 10px 28px rgba(225, 29, 72, 0.22);
+        background-color: rgba(42, 21, 28, 0.9);
+      }
+    }
+    .track-card.is-current {
+      border-color: rgba(190, 18, 60, 0.7);
+      box-shadow: 0 0 0 1px rgba(190, 18, 60, 0.25), 0 10px 28px rgba(190, 18, 60, 0.16);
+      background-color: #F9DDE3;
+    }
+    html.dark .track-card.is-current {
+      border-color: rgba(244, 63, 94, 0.75);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35), 0 10px 28px rgba(225, 29, 72, 0.22);
+      background-color: rgba(216, 30, 69, 0.2);
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -870,7 +905,8 @@ html.metallic-play #heroPlayAllBtn,
 html.metallic-play #playPauseBtn,
 html.metallic-play #cinemaPlayPauseBtn,
 html.metallic-play [data-album-play],
-html.metallic-play [data-play-pl] {
+html.metallic-play [data-play-pl],
+html.metallic-play [data-track-play] {
   color: #ffffff;
   background-color: #be123c;
   background-image:
@@ -887,7 +923,8 @@ html.metallic-play #heroPlayAllBtn:hover,
 html.metallic-play #playPauseBtn:hover,
 html.metallic-play #cinemaPlayPauseBtn:hover,
 html.metallic-play [data-album-play]:hover,
-html.metallic-play [data-play-pl]:hover {
+html.metallic-play [data-play-pl]:hover,
+html.metallic-play [data-track-play]:hover {
   background-color: #d63656;
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0) 55%, rgba(35, 0, 8, 0.22) 100%),
@@ -901,7 +938,8 @@ html.metallic-play [data-play-pl]:hover {
   filter: brightness(1.03);
 }
 html.metallic-play #playPauseBtn:hover,
-html.metallic-play #cinemaPlayPauseBtn:hover {
+html.metallic-play #cinemaPlayPauseBtn:hover,
+html.metallic-play [data-track-play]:hover {
   transform: scale(1.06);
 }
 
