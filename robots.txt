@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /studio.html
 
-Sitemap: https://bmyp389.github.io/CoboltStream/sitemap.xml
+Sitemap: https://bmyp389.github.io/Crimson-Stream/sitemap.xml

@@ -177,7 +177,7 @@ function listen(port, triesLeft) {
   server.listen(port, '127.0.0.1', () => {
     const address = `http://127.0.0.1:${server.address().port}/studio.html`;
     console.log('');
-    console.log('CoboltStream studio is running.');
+    console.log('Crimson Stream studio is running.');
     console.log(`  Open: ${address}`);
     console.log('  Stop: Ctrl+C');
     console.log('');

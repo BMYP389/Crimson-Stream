@@ -2,29 +2,29 @@
 <html lang="en" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CoboltStream — Personal Music Hosting &amp; Player</title>
-  <meta name="description" content="Original electronic tracks, demos and releases by P389. Stream the full catalog free on CoboltStream.">
-  <link rel="canonical" href="https://bmyp389.github.io/CoboltStream/">
+  <title>Crimson Stream — Personal Music Hosting &amp; Player</title>
+  <meta name="description" content="Original electronic tracks, demos and releases by P389. Stream the full catalog free on Crimson Stream.">
+  <link rel="canonical" href="https://bmyp389.github.io/Crimson-Stream/">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CoboltStream">
-  <meta property="og:title" content="P389 — CoboltStream">
-  <meta property="og:description" content="Original electronic tracks, demos and releases. Stream the full catalog free on CoboltStream.">
-  <meta property="og:url" content="https://bmyp389.github.io/CoboltStream/">
-  <meta property="og:image" content="https://bmyp389.github.io/CoboltStream/og-image.jpg">
+  <meta property="og:site_name" content="Crimson Stream">
+  <meta property="og:title" content="P389 — Crimson Stream">
+  <meta property="og:description" content="Original electronic tracks, demos and releases. Stream the full catalog free on Crimson Stream.">
+  <meta property="og:url" content="https://bmyp389.github.io/Crimson-Stream/">
+  <meta property="og:image" content="https://bmyp389.github.io/Crimson-Stream/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="P389 on CoboltStream">
+  <meta property="og:image:alt" content="P389 on Crimson Stream">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="P389 — CoboltStream">
-  <meta name="twitter:description" content="Original electronic tracks, demos and releases. Stream the full catalog free on CoboltStream.">
-  <meta name="twitter:image" content="https://bmyp389.github.io/CoboltStream/og-image.jpg">
+  <meta name="twitter:title" content="P389 — Crimson Stream">
+  <meta name="twitter:description" content="Original electronic tracks, demos and releases. Stream the full catalog free on Crimson Stream.">
+  <meta name="twitter:image" content="https://bmyp389.github.io/Crimson-Stream/og-image.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <meta id="themeColorMeta" name="theme-color">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Cobalt">
+  <meta name="apple-mobile-web-app-title" content="Crimson">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preload" href="music.json" as="fetch" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/tailwind.css">
@@ -70,9 +70,9 @@
     <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:pb-36 bg-white dark:bg-dark-page border-r border-slate-200 dark:border-dark-line dark:border-white/10 z-20">
       <!-- Brand -->
       <div class="px-6 py-5 flex items-center gap-3 border-b border-slate-100 dark:border-dark-line">
-        <img src="covers/avatar.jpg" alt="CoboltStream" class="w-9 h-9 rounded-xl object-cover shadow-sm shadow-cobalt-600/30 shrink-0">
+        <img src="covers/avatar.jpg" alt="Crimson Stream" class="w-9 h-9 rounded-xl object-cover shadow-sm shadow-cobalt-600/30 shrink-0">
         <div class="min-w-0">
-          <div class="font-bold text-base tracking-tight text-slate-900 dark:text-white truncate" id="brandNameDisplay">Cobolt Stream</div>
+          <div class="display-title text-xl text-slate-900 dark:text-white truncate" id="brandNameDisplay">Crimson Stream</div>
           <div id="brandSubtitle" class="text-[11px] font-medium text-cobalt-600 uppercase tracking-wider">Artist Host</div>
         </div>
       </div>
@@ -130,8 +130,8 @@
       <header class="sticky top-0 z-10 bg-white/85 dark:bg-dark-page/90 backdrop-blur-md border-b border-slate-200 dark:border-dark-line dark:border-white/10 px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Mobile Brand -->
         <div class="flex md:hidden items-center gap-2.5 shrink-0">
-          <img src="covers/avatar.jpg" alt="CoboltStream" class="w-8 h-8 rounded-lg object-cover shrink-0">
-          <span class="hidden sm:inline font-bold text-sm text-slate-900 dark:text-white">Cobolt Stream</span>
+          <img src="covers/avatar.jpg" alt="Crimson Stream" class="w-8 h-8 rounded-lg object-cover shrink-0">
+          <span class="hidden sm:inline font-bold text-sm text-slate-900 dark:text-white">Crimson Stream</span>
         </div>
 
         <!-- Search Bar -->
@@ -177,8 +177,9 @@
         <!-- ==================== HOME / LISTEN VIEW ==================== -->
         <section id="view-home" class="space-y-8 hidden">
           <!-- Artist Hero Card -->
-          <div class="relative rounded-2xl overflow-hidden bg-cobalt-900 text-white shadow-lg shadow-cobalt-900/10">
+          <div class="hero-card relative rounded-2xl overflow-hidden bg-cobalt-900 text-white">
             <div aria-hidden="true" class="absolute inset-0 w-full h-full opacity-45 hero-banner"></div>
+            <div aria-hidden="true" class="hero-glow absolute inset-0 pointer-events-none"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-cobalt-900 via-cobalt-900/70 to-cobalt-900/20"></div>
             <div class="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
               <div class="flex flex-row items-center gap-3 sm:gap-5">
@@ -189,7 +190,7 @@
                     <span>Independent Artist</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <h1 id="artistNameHeading" class="text-xl sm:text-4xl font-extrabold tracking-tight text-white">Your Studio</h1>
+                    <h1 id="artistNameHeading" class="display-title text-3xl sm:text-6xl text-white">Your Studio</h1>
                     <button type="button" id="editProfileBtn" title="Edit artist profile" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 transition-colors">
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" class="lucide lucide-pencil w-3.5 h-3.5"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
                     </button>
@@ -210,7 +211,7 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" class="lucide lucide-shuffle w-4 h-4"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>
                   <span>Shuffle</span>
                 </button>
-                <button type="button" id="heroPlayAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cobalt-500 hover:bg-cobalt-400 text-white font-semibold text-sm shadow-md shadow-cobalt-950/30 transition-all active:scale-95">
+                <button type="button" id="heroPlayAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cool-500 hover:bg-cool-400 text-white font-semibold text-sm shadow-md shadow-cool-500/40 transition-all active:scale-95">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-4 h-4 fill-current"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
                   <span>Play All</span>
                 </button>
@@ -222,7 +223,7 @@
           <!-- Releases / Albums Row -->
           <div id="releasesSection" class="hidden">
             <div class="flex items-center justify-between gap-3 mb-4">
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight truncate">Releases &amp; Collections</h2>
+              <h2 class="display-title text-2xl sm:text-3xl text-slate-900 dark:text-white truncate">Releases &amp; Collections</h2>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">Click a release to filter</span>
                 <div role="group" aria-label="Sort releases" class="inline-flex items-center rounded-full bg-slate-100 dark:bg-dark-raised border border-slate-200 dark:border-dark-line p-0.5">
@@ -231,8 +232,8 @@
                 </div>
               </div>
             </div>
-            <div id="albumsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4"></div>
-            <div id="albumsSkeleton" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-3 sm:gap-4" aria-hidden="true">
+            <div id="albumsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+            <div id="albumsSkeleton" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5" aria-hidden="true">
               <div class="rounded-2xl p-3 border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square rounded-xl animate-pulse bg-slate-200 dark:bg-white/10 mb-3"></div><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10 mb-2"></div><div class="h-2.5 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
               <div class="rounded-2xl p-3 border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square rounded-xl animate-pulse bg-slate-200 dark:bg-white/10 mb-3"></div><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10 mb-2"></div><div class="h-2.5 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
               <div class="rounded-2xl p-3 border border-slate-200 dark:border-dark-line bg-white dark:bg-dark-panel"><div class="aspect-square rounded-xl animate-pulse bg-slate-200 dark:bg-white/10 mb-3"></div><div class="h-3 w-2/3 rounded animate-pulse bg-slate-200 dark:bg-white/10 mb-2"></div><div class="h-2.5 w-1/3 rounded animate-pulse bg-slate-200 dark:bg-white/10"></div></div>
@@ -244,7 +245,7 @@
           <div class="bg-white dark:bg-dark-panel rounded-2xl border border-slate-200 dark:border-dark-line dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-dark-line flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Tracks</h2>
+                <h2 class="display-title text-2xl sm:text-3xl text-slate-900 dark:text-white">Tracks</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Your uploaded and hosted tracks ready to stream.</p>
               </div>
               <!-- Genre Filter Pills + Sort -->
@@ -299,8 +300,9 @@
         <!-- ==================== VARIOUS ARTISTS VIEW ==================== -->
         <section id="view-various" class="hidden space-y-8">
           <!-- Various Artists Hero Card -->
-          <div class="relative rounded-2xl overflow-hidden bg-cobalt-900 text-white shadow-lg shadow-cobalt-900/10">
+          <div class="hero-card relative rounded-2xl overflow-hidden bg-cobalt-900 text-white">
             <div aria-hidden="true" class="absolute inset-0 w-full h-full opacity-45 hero-banner"></div>
+            <div aria-hidden="true" class="hero-glow absolute inset-0 pointer-events-none"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-cobalt-900 via-cobalt-900/70 to-cobalt-900/20"></div>
             <div class="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
               <div class="flex flex-row items-center gap-3 sm:gap-5">
@@ -310,7 +312,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="lucide lucide-users w-3.5 h-3.5 text-cobalt-300"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     <span>Community &amp; Features</span>
                   </div>
-                  <h1 class="text-xl sm:text-4xl font-extrabold tracking-tight text-white">Various Artists</h1>
+                  <h1 class="display-title text-3xl sm:text-6xl text-white">Various Artists</h1>
                   <p class="hidden sm:block text-sm text-cobalt-100/90 mt-1 max-w-xl">Curated tracks, collaborations, and guest releases from multiple artists.</p>
                   <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-cobalt-200 font-medium">
                     <span id="variousTrackCount">0 tracks</span>
@@ -319,7 +321,7 @@
               </div>
 
               <div class="flex items-center gap-3 shrink-0">
-                <button type="button" id="variousPlayAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cobalt-500 hover:bg-cobalt-400 text-white font-semibold text-sm shadow-md shadow-cobalt-950/30 transition-all active:scale-95">
+                <button type="button" id="variousPlayAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cool-500 hover:bg-cool-400 text-white font-semibold text-sm shadow-md shadow-cool-500/40 transition-all active:scale-95">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-4 h-4 fill-current"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
                   <span>Play All</span>
                 </button>
@@ -331,7 +333,7 @@
           <div class="bg-white dark:bg-dark-panel rounded-2xl border border-slate-200 dark:border-dark-line dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-dark-line flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Tracks</h2>
+                <h2 class="display-title text-2xl sm:text-3xl text-slate-900 dark:text-white">Tracks</h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Music from featured and contributing artists.</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
@@ -373,8 +375,9 @@
         <!-- ==================== SUBMIT / A.I MUSIC SUBMISSIONS VIEW ==================== -->
         <section id="view-submit" class="space-y-8 hidden">
           <!-- Submit Hero Card -->
-          <div class="relative rounded-2xl overflow-hidden bg-cobalt-900 text-white shadow-lg shadow-cobalt-900/10">
+          <div class="hero-card relative rounded-2xl overflow-hidden bg-cobalt-900 text-white">
             <div aria-hidden="true" class="absolute inset-0 w-full h-full opacity-45 hero-banner"></div>
+            <div aria-hidden="true" class="hero-glow absolute inset-0 pointer-events-none"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-cobalt-900 via-cobalt-900/70 to-cobalt-900/20"></div>
             <div class="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
               <div class="flex flex-row items-center gap-3 sm:gap-5">
@@ -384,8 +387,8 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-3.5 h-3.5 text-cobalt-300"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
                     <span>Artist Submissions</span>
                   </div>
-                  <h1 class="text-xl sm:text-4xl font-extrabold tracking-tight text-white">A.I Music Submissions</h1>
-                  <p class="hidden sm:block text-sm text-cobalt-100/90 mt-1 max-w-xl">Submit your track details and cover art to be featured on Cobolt Stream.</p>
+                  <h1 class="display-title text-3xl sm:text-6xl text-white">A.I Music Submissions</h1>
+                  <p class="hidden sm:block text-sm text-cobalt-100/90 mt-1 max-w-xl">Submit your track details and cover art to be featured on Crimson Stream.</p>
                 </div>
               </div>
             </div>
@@ -597,9 +600,9 @@
                 </div>
               </div>
 
-              <!-- Preset Cobalt Covers -->
+              <!-- Preset Crimson Covers -->
               <div>
-                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">Or choose a Cobalt Cover</span>
+                <span class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">Or choose a Crimson Cover</span>
                 <div class="grid grid-cols-8 gap-2" id="presetCoverPicker"></div>
               </div>
 
@@ -929,9 +932,9 @@
   </div>
 
   <!-- Full-Screen Now Playing Cinema Mode -->
-  <div id="cinemaModal" class="hidden fixed inset-0 z-50 bg-[#040814] text-white flex flex-col overflow-hidden">
+  <div id="cinemaModal" class="hidden fixed inset-0 z-50 bg-[#0A0406] text-white flex flex-col overflow-hidden">
     <!-- Ambient Cover Art Glow -->
-    <div id="cinemaAmbientBg" class="absolute inset-0 pointer-events-none transition-all duration-700" style="background: radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.42), rgba(4, 8, 20, 0.96) 70%);"></div>
+    <div id="cinemaAmbientBg" class="absolute inset-0 pointer-events-none transition-all duration-700" style="background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.42), rgba(10, 4, 7, 0.97) 70%);"></div>
 
     <!-- Top Bar -->
     <div class="relative z-10 flex items-center justify-between px-5 sm:px-8 py-4">
@@ -951,12 +954,12 @@
     <!-- Center Stage: Cover + Info + 60fps Visualizer -->
     <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pb-4 max-w-3xl w-full mx-auto min-h-0">
       <div class="relative mb-6">
-        <div id="cinemaCoverGlow" class="absolute -inset-4 rounded-3xl blur-2xl opacity-60 transition-colors duration-700" style="background: rgba(37, 99, 235, 0.55);"></div>
+        <div id="cinemaCoverGlow" class="absolute -inset-4 rounded-3xl blur-2xl opacity-60 transition-colors duration-700" style="background: rgba(225, 29, 72, 0.55);"></div>
         <img id="cinemaCover" src="covers/default-cover.jpg" alt="Cinema Cover" class="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-2xl object-cover shadow-2xl border border-white/15">
       </div>
 
       <div class="text-center mb-5 w-full max-w-lg">
-        <h2 id="cinemaTitle" class="text-xl sm:text-3xl font-extrabold tracking-tight text-white truncate">No track playing</h2>
+        <h2 id="cinemaTitle" class="display-title text-3xl sm:text-5xl text-white truncate">No track playing</h2>
         <p id="cinemaArtist" class="text-sm text-cobalt-200/80 mt-1 truncate">Upload a track to start listening</p>
       </div>
 
@@ -980,7 +983,7 @@
         <button type="button" id="cinemaPrevBtn" title="Previous" class="text-white/90 hover:text-white transition-colors p-1">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="skip-back" class="lucide lucide-skip-back w-6 h-6 fill-current"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" x2="5" y1="19" y2="5"></line></svg>
         </button>
-        <button type="button" id="cinemaPlayPauseBtn" title="Play / Pause" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-cobalt-500 hover:bg-cobalt-400 text-white flex items-center justify-center shadow-lg shadow-cobalt-500/40 transition-transform active:scale-95">
+        <button type="button" id="cinemaPlayPauseBtn" title="Play / Pause" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-cool-500 hover:bg-cool-400 text-white flex items-center justify-center shadow-lg shadow-cool-500/40 transition-transform active:scale-95">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-6 h-6 sm:w-7 sm:h-7 fill-current ml-0.5"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
         </button>
         <button type="button" id="cinemaNextBtn" title="Next" class="text-white/90 hover:text-white transition-colors p-1">
@@ -1014,8 +1017,11 @@
     };
 
     // ==================== ASSETS & INITIAL DATA ====================
-    // Preset covers are files in covers/presets. Index i is saved as 'preset:i'.
-    const COVERS = Array.from({ length: 16 }, (_, i) => 'covers/presets/preset-' + String(i + 1).padStart(2, '0') + '.jpg');
+    // Preset covers: the project ships only the default cover. Index i is saved
+    // as 'preset:i'. A missing file must never be requested, so index 0 is the
+    // default cover that already sits in covers/.
+    const COVERS = ['covers/default-cover.jpg'];
+    const DEFAULT_COVER = COVERS[0];
 
     const FALLBACK_SYNTH_PRESET = {
       chords: [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66], [164.81, 196, 246.94]],
@@ -1207,10 +1213,10 @@
     }
 
     function resolveCover(cover) {
-      if (!cover) return COVERS[0];
+      if (!cover) return DEFAULT_COVER;
       if (typeof cover === 'string' && cover.startsWith('preset:')) {
         const idx = Number(cover.split(':')[1]);
-        return COVERS[idx] || COVERS[0];
+        return COVERS[idx] || DEFAULT_COVER;
       }
       return cover;
     }
@@ -1568,16 +1574,16 @@
       grid.innerHTML = albums.map(alb => {
         const isSelected = activeAlbum === alb.name;
         return `
-          <div data-album="${escapeHtml(alb.name)}" role="button" tabindex="0" aria-pressed="${isSelected ? 'true' : 'false'}" aria-label="${escapeHtml(alb.name)}, ${alb.count} track${alb.count === 1 ? '' : 's'}. ${isSelected ? 'Showing only this release' : 'Show only this release'}" class="album-card cursor-pointer group text-left bg-white dark:bg-dark-panel rounded-xl p-2 border ${isSelected ? 'border-cobalt-600 ring-2 ring-cobalt-600/20' : 'border-slate-200 dark:border-dark-line hover:border-cobalt-300'} shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-page">
-            <div class="relative aspect-square rounded-lg overflow-hidden bg-slate-100 dark:bg-dark-raised/90">
-              <img src="${alb.cover}" alt="${escapeHtml(alb.name)}" width="400" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <button type="button" data-album-play="${escapeHtml(alb.name)}" aria-label="Play ${escapeHtml(alb.name)}" title="Play ${escapeHtml(alb.name)}" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-cobalt-600 hover:bg-cobalt-500 text-white flex items-center justify-center shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-1 sm:group-hover:translate-y-0 transition-all">
+          <div data-album="${escapeHtml(alb.name)}" role="button" tabindex="0" aria-pressed="${isSelected ? 'true' : 'false'}" aria-label="${escapeHtml(alb.name)}, ${alb.count} track${alb.count === 1 ? '' : 's'}. ${isSelected ? 'Showing only this release' : 'Show only this release'}" class="album-card cursor-pointer group text-left bg-white dark:bg-dark-panel/80 rounded-2xl p-2.5 sm:p-3 border ${isSelected ? 'border-cobalt-500 ring-2 ring-cobalt-500/40' : 'border-slate-200 dark:border-dark-line hover:border-cobalt-400'} shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-page">
+            <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-dark-raised/90">
+              <img src="${alb.cover}" alt="${escapeHtml(alb.name)}" width="400" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              <button type="button" data-album-play="${escapeHtml(alb.name)}" aria-label="Play ${escapeHtml(alb.name)}" title="Play ${escapeHtml(alb.name)}" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-cool-500 hover:bg-cool-400 text-white flex items-center justify-center shadow-lg shadow-cool-500/40 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-1 sm:group-hover:translate-y-0 transition-all">
                 <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
               </button>
             </div>
             <div class="px-0.5">
-              <div class="font-semibold text-[13px] leading-tight text-slate-900 dark:text-white truncate mt-1.5">${escapeHtml(alb.name)}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${alb.count} track${alb.count === 1 ? '' : 's'}</div>
+              <div class="display-title text-xl sm:text-2xl leading-none text-slate-900 dark:text-white truncate mt-2">${escapeHtml(alb.name)}</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-cobalt-700 dark:text-cobalt-300 mt-1">${alb.count} track${alb.count === 1 ? '' : 's'}</div>
             </div>
           </div>
         `;
@@ -1760,7 +1766,7 @@
         const isCurrent = track.id === currentTrackId;
         const playingThis = isCurrent && isPlaying;
         return `
-          <div data-track-id="${track.id}" class="track-row group grid grid-cols-12 gap-3 sm:gap-4 px-2 sm:px-3 py-2 items-center rounded-xl ${isCurrent ? 'is-current' : ''}">
+          <div data-track-id="${track.id}" class="track-row group grid grid-cols-12 gap-3 sm:gap-4 px-2 sm:px-3 py-3 sm:py-3.5 items-center rounded-xl ${isCurrent ? 'is-current' : ''}">
             <!-- Index / Play Button -->
             <div class="col-span-2 sm:col-span-1 flex items-center justify-center">
               <button type="button" data-action="play" data-id="${track.id}" aria-label="Play ${escapeHtml(track.title)}" title="Play ${escapeHtml(track.title)}" class="w-9 h-9 rounded-full flex items-center justify-center ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-500 dark:text-slate-400'} transition-colors">
@@ -1773,7 +1779,7 @@
 
             <!-- Cover & Title -->
             <div class="col-span-7 sm:col-span-5 flex items-center gap-3 min-w-0">
-              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 rounded-md object-cover shrink-0 bg-slate-100 dark:bg-dark-raised" />
+              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-100 dark:bg-dark-raised ${isCurrent ? 'ring-2 ring-cobalt-500/60' : ''}" />
               <div class="min-w-0">
                 <div class="text-sm font-medium truncate ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(track.title)}</div>
                 <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(track.artist || state.profile.name)}</div>
@@ -1853,7 +1859,7 @@
     function trackShareLink(id) {
       const base = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
         ? window.location.origin + window.location.pathname.replace(/[^/]*\.html$/, '')
-        : 'https://bmyp389.github.io/CoboltStream/';
+        : 'https://bmyp389.github.io/Crimson-Stream/';
       if (sharePageIds && sharePageIds.has(id)) {
         return `${base}tracks/${encodeURIComponent(id)}.html`;
       }
@@ -1969,7 +1975,7 @@
     function mediaArtwork(track) {
       const base = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
         ? window.location.origin + window.location.pathname.replace(/[^/]*\.html$/, '')
-        : 'https://bmyp389.github.io/CoboltStream/';
+        : 'https://bmyp389.github.io/Crimson-Stream/';
       if (sharePageIds && sharePageIds.has(track.id)) {
         return [{ src: `${base}covers/${encodeURIComponent(track.id)}.jpg`, sizes: '1200x630', type: 'image/jpeg' }];
       }
@@ -1990,7 +1996,7 @@
           navigator.mediaSession.metadata = new MediaMetadata({
             title: track.title,
             artist: track.artist || state.profile.name,
-            album: track.album || 'CoboltStream',
+            album: track.album || 'Crimson Stream',
             artwork: mediaArtwork(track)
           });
         } catch (e) {}
@@ -2108,7 +2114,7 @@
         const isCurrent = track.id === currentTrackId;
         const playingThis = isCurrent && isPlaying;
         return `
-          <div data-track-id="${track.id}" class="track-row group grid grid-cols-12 gap-3 sm:gap-4 px-2 sm:px-3 py-2 items-center rounded-xl ${isCurrent ? 'is-current' : ''}">
+          <div data-track-id="${track.id}" class="track-row group grid grid-cols-12 gap-3 sm:gap-4 px-2 sm:px-3 py-3 sm:py-3.5 items-center rounded-xl ${isCurrent ? 'is-current' : ''}">
             <div class="col-span-2 sm:col-span-1 flex items-center justify-center">
               <button type="button" data-action="play" data-id="${track.id}" aria-label="Play ${escapeHtml(track.title)}" title="Play ${escapeHtml(track.title)}" class="w-9 h-9 rounded-full flex items-center justify-center ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-500 dark:text-slate-400'} transition-colors">
                 ${playingThis
@@ -2118,7 +2124,7 @@
               </button>
             </div>
             <div class="col-span-7 sm:col-span-5 flex items-center gap-3 min-w-0">
-              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" class="w-11 h-11 rounded-md object-cover shrink-0" />
+              <img src="${resolveCover(track.cover)}" alt="${escapeHtml(track.title)} cover art" class="w-12 h-12 rounded-lg object-cover shrink-0 ${isCurrent ? 'ring-2 ring-cobalt-500/60' : ''}" />
               <div class="min-w-0">
                 <div class="text-sm font-medium truncate ${isCurrent ? 'text-cobalt-600 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(track.title)}</div>
                 <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(track.artist || 'Various Artist')}</div>
@@ -2234,7 +2240,8 @@
       updateMediaSession();
       const track = getCurrentTrack();
       if (!track) {
-        document.getElementById('playerCover').src = COVERS[0];
+        document.getElementById('playerCover').src = DEFAULT_COVER;
+        document.getElementById('playerCover').classList.remove('is-spinning');
         document.getElementById('playerTitle').textContent = 'No track playing';
         document.getElementById('playerArtist').textContent = 'Upload a track to start listening';
         document.getElementById('currentTimeLabel').textContent = '0:00';
@@ -2245,6 +2252,7 @@
         return;
       }
       document.getElementById('playerCover').src = resolveCover(track.cover);
+      document.getElementById('playerCover').classList.toggle('is-spinning', !!isPlaying);
       document.getElementById('playerTitle').textContent = track.title;
       document.getElementById('playerArtist').textContent = `${track.artist || state.profile.name} • ${track.album || 'Single'}`;
 
@@ -2257,14 +2265,16 @@
         ? '<i data-lucide="pause" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>'
         : '<i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5"></i>';
 
-      // Sync Cinema Mode
+      // Sync Cinema Mode and the hero banner (the banner uses the track art)
       const coverSrc = resolveCover(track.cover);
+      const heroArt = document.querySelector('#view-home .hero-banner');
+      if (heroArt) heroArt.style.backgroundImage = `url("${coverSrc}")`;
       document.getElementById('cinemaCover').src = coverSrc;
       document.getElementById('cinemaTitle').textContent = track.title;
       document.getElementById('cinemaArtist').textContent = track.artist || state.profile.name;
       document.getElementById('cinemaAlbumLabel').textContent = track.album || 'Single';
       const cLike = document.getElementById('cinemaLikeBtn');
-      cLike.className = `p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors ${track.liked ? 'text-cobalt-400' : 'text-white'}`;
+      cLike.className = `p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors ${track.liked ? 'text-cobalt-300' : 'text-white'}`;
       cLike.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${track.liked ? 'fill-current' : ''}"></i>`;
       const cPlay = document.getElementById('cinemaPlayPauseBtn');
       cPlay.innerHTML = isPlaying
@@ -2293,6 +2303,10 @@
         document.getElementById('cinemaCurrentTime').textContent = formatTime(currentTime);
         document.getElementById('cinemaTotalTime').textContent = formatTime(dur);
       }
+      // The row that plays draws a red progress line along its bottom edge.
+      document.querySelectorAll('.track-row.is-current').forEach(row => {
+        row.style.setProperty('--progress', pct + '%');
+      });
     }
 
     function renderQueue() {
@@ -2872,7 +2886,7 @@
         }
         const subject = `Music submission: ${title} by ${artist} (${type})`;
         const body = [
-          'Hi CoboltStream team,',
+          'Hi Crimson Stream team,',
           '',
           'I would like to submit my music for consideration.',
           '',
@@ -3023,19 +3037,19 @@
             }
           }
           if (count > 0) {
-            // Blend with cobalt blue for cohesive theme
-            const ar = Math.round((r / count) * 0.65 + 37 * 0.35);
-            const ag = Math.round((g / count) * 0.65 + 99 * 0.35);
-            const ab = Math.round((b / count) * 0.65 + 235 * 0.35);
+            // Blend with crimson for the cohesive crimson neon look
+            const ar = Math.round((r / count) * 0.65 + 225 * 0.35);
+            const ag = Math.round((g / count) * 0.65 + 29 * 0.35);
+            const ab = Math.round((b / count) * 0.65 + 72 * 0.35);
             currentAccentRgb = `${ar}, ${ag}, ${ab}`;
           } else {
-            currentAccentRgb = '37, 99, 235';
+            currentAccentRgb = '225, 29, 72';
           }
         } catch (e) {
-          currentAccentRgb = '37, 99, 235';
+          currentAccentRgb = '225, 29, 72';
         }
         document.getElementById('cinemaAmbientBg').style.background =
-          `radial-gradient(circle at 50% 35%, rgba(${currentAccentRgb}, 0.45), rgba(4, 8, 20, 0.96) 72%)`;
+          `radial-gradient(circle at 50% 35%, rgba(${currentAccentRgb}, 0.45), rgba(10, 4, 7, 0.97) 72%)`;
         document.getElementById('cinemaCoverGlow').style.background =
           `rgba(${currentAccentRgb}, 0.55)`;
       };
@@ -3097,9 +3111,9 @@
           const y = (h - barH) / 2;
 
           const grad = ctx.createLinearGradient(0, y, 0, y + barH);
-          grad.addColorStop(0, '#93C5FD');
+          grad.addColorStop(0, '#FFB3C0');
           grad.addColorStop(0.5, `rgba(${currentAccentRgb}, 0.95)`);
-          grad.addColorStop(1, '#1D4ED8');
+          grad.addColorStop(1, '#7F0D2A');
 
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -3143,12 +3157,12 @@
     document.getElementById('cinemaLikeBtn').addEventListener('click', () => document.getElementById('playerLikeBtn').click());
     document.getElementById('cinemaShuffleBtn').addEventListener('click', () => {
       document.getElementById('shuffleBtn').click();
-      document.getElementById('cinemaShuffleBtn').className = `transition-colors ${shuffleOn ? 'text-cobalt-400' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('cinemaShuffleBtn').className = `transition-colors ${shuffleOn ? 'text-cobalt-300' : 'text-slate-400 hover:text-white'}`;
     });
     document.getElementById('cinemaRepeatBtn').addEventListener('click', () => {
       document.getElementById('repeatBtn').click();
       const btn = document.getElementById('cinemaRepeatBtn');
-      btn.className = `transition-colors ${repeatMode !== 'off' ? 'text-cobalt-400' : 'text-slate-400 hover:text-white'}`;
+      btn.className = `transition-colors ${repeatMode !== 'off' ? 'text-cobalt-300' : 'text-slate-400 hover:text-white'}`;
       btn.innerHTML = repeatMode === 'one' ? '<i data-lucide="repeat-1" class="w-5 h-5"></i>' : '<i data-lucide="repeat" class="w-5 h-5"></i>';
       if (window.lucide) lucide.createIcons();
     });
@@ -3222,7 +3236,7 @@
       const slug = state.profile.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'artist';
       shareUrlField.value = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
         ? window.location.href
-        : `https://bmyp389.github.io/CoboltStream/?artist=${slug}`;
+        : `https://bmyp389.github.io/Crimson-Stream/?artist=${slug}`;
     }
     function compressCoverDataUrl(dataUrl, maxSize = 400, quality = 0.80) {
       if (!dataUrl || typeof dataUrl !== 'string') return Promise.resolve('preset:0');
@@ -3645,7 +3659,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            app: 'CoboltStream',
+            app: 'Crimson Stream',
             savedAt: new Date().toISOString(),
             state,
             variousState

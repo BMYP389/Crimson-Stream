@@ -80,6 +80,7 @@ const COPIES = [
   'manifest.webmanifest',
   'sw.js',
   'music.json',
+  'tracks/share-pages.json',
   'assets',
   'covers'
 ];

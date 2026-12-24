@@ -1,12 +1,12 @@
 {
-  "name": "CoboltStream",
-  "short_name": "Cobalt",
-  "description": "Stream the full CoboltStream catalog: original tracks, guest releases and playlists.",
+  "name": "Crimson Stream",
+  "short_name": "Crimson",
+  "description": "Stream the full Crimson Stream catalog: original tracks, guest releases and playlists.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B0B0F",
-  "theme_color": "#0B0B0F",
+  "background_color": "#090507",
+  "theme_color": "#090507",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
