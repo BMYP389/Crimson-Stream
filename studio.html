@@ -629,7 +629,7 @@
   <div id="playlistModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-dark-panel rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-dark-line space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Create Playlist</h3>
+        <h3 id="playlistModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Create Playlist</h3>
         <button type="button" class="close-modal text-slate-400 hover:text-slate-600 dark:text-slate-300 p-1" data-modal="playlistModal">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
@@ -643,6 +643,11 @@
           <label for="playlistDescInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Description</label>
           <input type="text" id="playlistDescInput" placeholder="Chill electronic &amp; instrumental cuts" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white placeholder-slate-400 focus:border-cobalt-500 text-sm outline-none">
         </div>
+        <div id="playlistCurrentTracksWrap" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Tracks in this playlist</label>
+          <div id="playlistCurrentTracks" class="max-h-40 overflow-y-auto rounded-xl border border-slate-200 dark:border-dark-lineStrong divide-y divide-slate-100 dark:divide-dark-line"></div>
+          <p id="playlistCurrentTracksEmpty" class="hidden text-xs text-slate-400 italic mt-1.5">No tracks in this playlist yet.</p>
+        </div>
         <div class="relative">
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Tracks</label>
           <button type="button" id="playlistTracksToggle" aria-expanded="false" aria-controls="playlistTracksPanel" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
@@ -650,11 +655,14 @@
             <i data-lucide="chevron-down" class="w-4 h-4 shrink-0 text-slate-400"></i>
           </button>
           <div id="playlistTracksPanel" class="hidden absolute z-20 mt-1 w-full max-h-52 overflow-y-auto rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-panel shadow-lg p-1.5 space-y-0.5"></div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Tick one or more tracks to add to this playlist.</p>
+          <p id="playlistTracksHint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Tick one or more tracks to add to this playlist.</p>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" class="close-modal px-4 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-dark-raised/90" data-modal="playlistModal">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-full text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white">Create</button>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="deletePlaylistModalBtn" style="display:none" class="px-3.5 py-2 rounded-full text-xs font-semibold text-red-500 hover:bg-red-500/10 transition-colors">Delete Playlist</button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" class="close-modal px-4 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:bg-dark-raised/90" data-modal="playlistModal">Cancel</button>
+            <button type="submit" id="playlistSubmitBtn" class="px-5 py-2 rounded-full text-xs font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white">Create</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1771,6 +1779,7 @@
                 <div class="text-xs font-semibold text-cobalt-600 mt-2">${tracks.length} track${tracks.length === 1 ? '' : 's'}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
+                ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-edit-pl="${pl.id}" aria-label="Edit playlist ${escapeHtml(pl.name)}" title="Edit playlist" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-dark-raised hover:bg-slate-200 dark:hover:bg-dark-raisedHover text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors"><i data-lucide="pencil" class="w-4 h-4"></i></button>` : ''}
                 <button type="button" data-download-m3u="${pl.id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-cobalt-50 dark:bg-cobalt-500/20 hover:bg-cobalt-100 dark:hover:bg-cobalt-500/30 text-cobalt-700 dark:text-cobalt-300 text-xs font-semibold transition-colors" title="Download .m3u playlist">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>.m3u</span>
@@ -1781,7 +1790,7 @@
               </div>
             </div>
             <div class="border-t border-slate-100 dark:border-dark-line pt-3 space-y-1.5">
-              ${tracks.length === 0 ? '<div class="text-xs text-slate-400 italic">No tracks yet — add from Listen view.</div>' : tracks.slice(0, 4).map(t => `
+              ${tracks.length === 0 ? `<div class="text-xs text-slate-400 italic">${artistMode && !PUBLIC_LISTENER_ONLY ? 'No tracks yet — click Edit to add tracks.' : 'No tracks in this playlist yet.'}</div>` : tracks.slice(0, 4).map(t => `
                 <div class="flex items-center justify-between text-xs py-1">
                   <button type="button" data-pl-play-trk="${t.id}" data-pl-id="${pl.id}" class="font-medium text-slate-700 dark:text-slate-200 hover:text-cobalt-600 truncate text-left">${escapeHtml(t.title)}</button>
                   <span class="text-slate-400 tabular-nums ml-2">${formatTime(t.duration)}</span>
@@ -1791,6 +1800,10 @@
           </div>
         `;
       }).join('');
+
+      grid.querySelectorAll('[data-edit-pl]').forEach(btn => {
+        btn.addEventListener('click', () => openEditPlaylist(btn.getAttribute('data-edit-pl')));
+      });
 
       grid.querySelectorAll('[data-play-pl]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2159,15 +2172,21 @@
 
 
 
-    // Create Playlist
+    // Create and edit Playlist
+    let editingPlaylistId = null;
+    let playlistSelectedTrackIds = [];
+
     function updatePlaylistTracksLabel() {
       const label = document.getElementById('playlistTracksLabel');
       const panel = document.getElementById('playlistTracksPanel');
       if (!label || !panel) return;
       const checked = [...panel.querySelectorAll('input[type="checkbox"]:checked')];
       if (checked.length === 0) {
-        label.textContent = 'Choose tracks...';
+        label.textContent = editingPlaylistId ? 'No tracks selected' : 'Choose tracks...';
         label.className = 'truncate text-slate-400';
+      } else if (editingPlaylistId) {
+        label.textContent = checked.length === 1 ? '1 track in playlist' : `${checked.length} tracks in playlist`;
+        label.className = 'truncate';
       } else {
         label.textContent = checked.length === 1 ? '1 track selected' : `${checked.length} tracks selected`;
         label.className = 'truncate';
@@ -2181,6 +2200,50 @@
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
     }
 
+    function renderPlaylistEditTrackList() {
+      const wrap = document.getElementById('playlistCurrentTracksWrap');
+      const list = document.getElementById('playlistCurrentTracks');
+      const empty = document.getElementById('playlistCurrentTracksEmpty');
+      if (!wrap || !list || !empty) return;
+      if (!editingPlaylistId) {
+        wrap.classList.add('hidden');
+        list.innerHTML = '';
+        empty.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      const tracks = playlistSelectedTrackIds.map(id => findTrackById(id)).filter(Boolean);
+      list.innerHTML = tracks.map(t => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2">
+          <span class="min-w-0">
+            <span class="block text-xs font-medium text-slate-900 dark:text-white truncate">${escapeHtml(t.title)}</span>
+            <span class="block text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.artist || state.profile.name)}${t.album ? ' • ' + escapeHtml(t.album) : ''}</span>
+          </span>
+          <button type="button" data-remove-playlist-track="${escapeHtml(t.id)}" aria-label="Remove ${escapeHtml(t.title)} from playlist" title="Remove from playlist" class="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-colors shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        </div>
+      `).join('');
+      list.classList.toggle('hidden', tracks.length === 0);
+      empty.classList.toggle('hidden', tracks.length > 0);
+      list.querySelectorAll('[data-remove-playlist-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playlistSelectedTrackIds = playlistSelectedTrackIds.filter(id => id !== btn.getAttribute('data-remove-playlist-track'));
+          syncPlaylistPickerChecks();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncPlaylistPickerChecks() {
+      const panel = document.getElementById('playlistTracksPanel');
+      if (panel) {
+        panel.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = playlistSelectedTrackIds.includes(cb.value);
+        });
+      }
+      updatePlaylistTracksLabel();
+      renderPlaylistEditTrackList();
+    }
+
     function renderPlaylistTrackPicker() {
       const panel = document.getElementById('playlistTracksPanel');
       if (!panel) return;
@@ -2189,16 +2252,25 @@
       } else {
         panel.innerHTML = state.tracks.map(t => `
           <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-dark-raised/60 cursor-pointer">
-            <input type="checkbox" value="${escapeHtml(t.id)}" class="playlist-track-check accent-cobalt-600 w-4 h-4 shrink-0">
+            <input type="checkbox" value="${escapeHtml(t.id)}" ${playlistSelectedTrackIds.includes(t.id) ? 'checked' : ''} class="playlist-track-check accent-cobalt-600 w-4 h-4 shrink-0">
             <span class="min-w-0">
               <span class="block text-xs font-medium text-slate-900 dark:text-white truncate">${escapeHtml(t.title)}</span>
               <span class="block text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.artist || state.profile.name)}${t.album ? ' • ' + escapeHtml(t.album) : ''}</span>
             </span>
           </label>
         `).join('');
-        panel.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', updatePlaylistTracksLabel));
+        panel.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!playlistSelectedTrackIds.includes(cb.value)) playlistSelectedTrackIds.push(cb.value);
+          } else {
+            playlistSelectedTrackIds = playlistSelectedTrackIds.filter(id => id !== cb.value);
+          }
+          updatePlaylistTracksLabel();
+          renderPlaylistEditTrackList();
+        }));
       }
       updatePlaylistTracksLabel();
+      renderPlaylistEditTrackList();
     }
 
     const playlistTracksToggle = document.getElementById('playlistTracksToggle');
@@ -2222,14 +2294,54 @@
     });
 
     const openNewPlaylist = () => {
+      editingPlaylistId = null;
+      playlistSelectedTrackIds = [];
+      document.getElementById('playlistModalTitle').textContent = 'Create Playlist';
+      document.getElementById('playlistSubmitBtn').textContent = 'Create';
+      deletePlaylistModalBtn.style.display = 'none';
+      document.getElementById('playlistTracksHint').textContent = 'Tick one or more tracks to add to this playlist.';
       document.getElementById('playlistNameInput').value = '';
       document.getElementById('playlistDescInput').value = '';
       renderPlaylistTrackPicker();
       closePlaylistTrackPicker();
       openModal('playlistModal');
     };
+
+    function openEditPlaylist(plId) {
+      const pl = state.playlists.find(p => p.id === plId);
+      if (!pl) return;
+      editingPlaylistId = pl.id;
+      playlistSelectedTrackIds = (Array.isArray(pl.trackIds) ? pl.trackIds : []).filter(id => findTrackById(id));
+      document.getElementById('playlistModalTitle').textContent = 'Edit Playlist';
+      document.getElementById('playlistSubmitBtn').textContent = 'Save Changes';
+      deletePlaylistModalBtn.style.display = '';
+      document.getElementById('playlistTracksHint').textContent = 'Tick or untick tracks, or use the remove button on a track above.';
+      document.getElementById('playlistNameInput').value = pl.name || '';
+      document.getElementById('playlistDescInput').value = pl.description || '';
+      renderPlaylistTrackPicker();
+      closePlaylistTrackPicker();
+      openModal('playlistModal');
+    }
+
     const createPlaylistPageBtn = document.getElementById('createPlaylistPageBtn');
     if (createPlaylistPageBtn) createPlaylistPageBtn.addEventListener('click', openNewPlaylist);
+    const deletePlaylistModalBtn = document.getElementById('deletePlaylistModalBtn');
+    if (deletePlaylistModalBtn) {
+      deletePlaylistModalBtn.addEventListener('click', () => {
+        if (!editingPlaylistId) return;
+        const pl = state.playlists.find(p => p.id === editingPlaylistId);
+        const name = pl ? pl.name : 'Playlist';
+        state.playlists = state.playlists.filter(p => p.id !== editingPlaylistId);
+        if (activePlaylistId === editingPlaylistId) activePlaylistId = null;
+        editingPlaylistId = null;
+        saveState();
+        renderPlaylists();
+        renderSidebarPlaylists();
+        closePlaylistTrackPicker();
+        closeModal('playlistModal');
+        showToast(`Deleted "${name}"`);
+      });
+    }
 
     const quickCreatePlaylistForm = document.getElementById('quickCreatePlaylistForm');
     if (quickCreatePlaylistForm) {
@@ -2260,11 +2372,27 @@
         e.preventDefault();
         const name = document.getElementById('playlistNameInput').value.trim();
         if (!name) return;
-        const trackIds = [...document.querySelectorAll('#playlistTracksPanel input[type="checkbox"]:checked')].map(cb => cb.value);
+        const description = document.getElementById('playlistDescInput').value.trim();
+        const trackIds = playlistSelectedTrackIds.filter(id => findTrackById(id));
+        if (editingPlaylistId) {
+          const pl = state.playlists.find(p => p.id === editingPlaylistId);
+          if (!pl) return;
+          pl.name = name;
+          pl.description = description;
+          pl.trackIds = trackIds;
+          editingPlaylistId = null;
+          saveState();
+          renderPlaylists();
+          renderSidebarPlaylists();
+          closePlaylistTrackPicker();
+          closeModal('playlistModal');
+          showToast(`Updated "${name}"`);
+          return;
+        }
         state.playlists.push({
           id: 'pl-' + Date.now(),
           name,
-          description: document.getElementById('playlistDescInput').value.trim(),
+          description,
           trackIds
         });
         saveState();
