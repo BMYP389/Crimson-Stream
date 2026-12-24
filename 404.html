@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found &mdash; CoboltStream</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* All styles are inline, so the page works at any path. */
+    :root {
+      --page: #E4E7EC;
+      --panel: #F3F4F6;
+      --line: #C9D0DA;
+      --text: #15181D;
+      --muted: #4E5765;
+      --accent: #0047AB;
+    }
+    .dark {
+      --page: #0B0B0F;
+      --panel: #141418;
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #F5F5F7;
+      --muted: #94A3B8;
+      --accent: #60A5FA;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 26rem;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .logo { width: 2.5rem; height: 2.5rem; }
+    .code { margin: 0; font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+    h1 { margin: 0.5rem 0 0; font-size: 1.125rem; font-weight: 700; }
+    p { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--muted); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 9999px;
+      background: #0047AB;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms;
+    }
+    .button:hover { background: #2563EB; }
+    .button:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
+    .button svg { width: 1rem; height: 1rem; fill: currentColor; }
+  </style>
+  <script>
+    // Use the same saved theme as the player. Dark is the default.
+    (function () {
+      var dark = true;
+      try { dark = localStorage.getItem('cobaltstream_theme_v2') !== 'light'; } catch (e) {}
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+</head>
+<body>
+
+  <main class="card">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#00183D"></rect>
+        <circle cx="20" cy="20" r="12" fill="#0047AB"></circle>
+        <polygon points="17,14 28,20 17,26" fill="#ffffff"></polygon>
+      </svg>
+      <span>CoboltStream</span>
+    </div>
+
+    <p class="code">404</p>
+    <h1>This page is not here</h1>
+    <p>The link may be old, or the track may have moved.</p>
+
+    <a class="button" href="./" data-home>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+      <span>Back to the music</span>
+    </a>
+  </main>
+
+  <script>
+    // GitHub Pages serves this site from /CoboltStream/, so its root is not the home page.
+    (function () {
+      var home = location.hostname.endsWith('github.io') ? '/CoboltStream/' : '/';
+      var links = document.querySelectorAll('[data-home]');
+      for (var i = 0; i < links.length; i++) links[i].setAttribute('href', home);
+    })();
+  </script>
+
+</body></html>

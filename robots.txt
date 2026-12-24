@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /studio.html
+
+Sitemap: https://bmyp389.github.io/CoboltStream/sitemap.xml

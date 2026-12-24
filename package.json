@@ -8,6 +8,14 @@
     "url": "git+https://github.com/BMYP389/Crimson-Stream.git"
   },
   "scripts": {
-    "check": "node tools/check-media.js"
+    "css": "tailwindcss -i src/input.css -o assets/tailwind.css --minify",
+    "index": "node tools/build-index.js",
+    "manifest": "node tools/build-manifest.js",
+    "build": "node tools/build-index.js && node tools/build-manifest.js && node tools/build-dist.js && npm run check",
+    "check": "node tools/check-media.js && node tools/check-build.js && node tools/check-contrast.js",
+    "studio": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

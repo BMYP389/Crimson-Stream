@@ -1,0 +1,41 @@
+#!/bin/sh
+# Rebuild the CSS, the listener page and the manifest, then run the checks.
+set -e
+
+# Rebuild the Tailwind stylesheet when markup or the build config changes.
+changed=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -x node_modules/.bin/tailwindcss ]; then
+  case "$changed" in
+    *index.html*|*studio.html*|*src/input.css*|*tailwind.config.js*)
+      node_modules/.bin/tailwindcss -i src/input.css -o assets/tailwind.css --minify >/dev/null
+      git add assets/tailwind.css
+      echo "pre-commit: rebuilt assets/tailwind.css"
+      ;;
+  esac
+fi
+
+# Keep the listener page equal to the studio page, so the two cannot drift apart.
+case "$changed" in
+  *studio.html*)
+    node tools/build-index.js
+    git add index.html
+    echo "pre-commit: rebuilt index.html from studio.html"
+    ;;
+esac
+
+# Stop the commit when the two pages drift apart, data is bad or a colour fails contrast.
+case "$changed" in
+  *studio.html*|*index.html*|*tailwind.config.js*|*src/input.css*|*music.json*|*covers*|*tools/check-media.js*|*tools/check-build.js*|*tools/check-contrast.js*)
+    node tools/check-media.js
+    node tools/check-build.js
+    node tools/check-contrast.js
+    ;;
+esac
+
+# Keep the install colours in the manifest equal to the page colour.
+case "$changed" in
+  *tailwind.config.js*)
+    node tools/build-manifest.js
+    git add manifest.webmanifest
+    ;;
+esac
