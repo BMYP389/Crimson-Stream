@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
 
 // The only views a listener page may keep.
-const LISTENER_VIEWS = ['view-home', 'view-various', 'view-submit', 'view-playlists'];
+const LISTENER_VIEWS = ['view-home', 'view-playlists'];
 
 function fail(message) {
   console.error('build failed: ' + message);

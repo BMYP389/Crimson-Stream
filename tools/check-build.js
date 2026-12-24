@@ -71,7 +71,7 @@ if (!fs.existsSync(distPath)) {
   else fail('admin parts left in dist/index.html: ' + left.join(', '));
 
   const views = [...dist.matchAll(/id="(view-[a-z0-9-]+)"/g)].map((m) => m[1]);
-  const allowed = ['view-home', 'view-various', 'view-submit', 'view-playlists'];
+  const allowed = ['view-home', 'view-playlists'];
   const extra = views.filter((v) => !allowed.includes(v));
   if (extra.length === 0) ok('dist/index.html keeps only the listener views');
   else fail('unexpected views in dist/index.html: ' + extra.join(', '));
