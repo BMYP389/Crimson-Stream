@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark metallic-play"><head>
+<html lang="en" class="dark metallic-play space-headings"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crimson Stream — Personal Music Hosting &amp; Player</title>
@@ -29,15 +29,22 @@
   <link rel="preload" href="music.json" as="fetch" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/tailwind.css">
   <script>
+    const PUBLIC_LISTENER_ONLY = false;
+
     // Set the theme before the page paints, then read the page colour from the
     // stylesheet, so the address bar colour never has a second copy here.
+    // The listener page is always dark. The studio follows its saved theme or
+    // the device setting, and keeps the light/dark switch.
+    if (PUBLIC_LISTENER_ONLY) document.documentElement.classList.add('listener-page');
     (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('cobaltstream_theme_v2'); } catch (e) {}
-      var dark;
-      if (saved === 'light') dark = false;
-      else if (saved === 'dark') dark = true;
-      else dark = !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+      var dark = true;
+      if (!PUBLIC_LISTENER_ONLY) {
+        var saved = null;
+        try { saved = localStorage.getItem('cobaltstream_theme_v2'); } catch (e) {}
+        if (saved === 'light') dark = false;
+        else if (saved === 'dark') dark = true;
+        else dark = !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+      }
       if (dark) document.documentElement.classList.add('dark');
       else document.documentElement.classList.remove('dark');
       var meta = document.getElementById('themeColorMeta');
@@ -170,12 +177,12 @@
           <div class="hero-card relative rounded-2xl overflow-hidden bg-cobalt-900 text-white">
             <div aria-hidden="true" class="absolute inset-0 w-full h-full opacity-45 hero-banner"></div>
             <div aria-hidden="true" class="hero-glow absolute inset-0 pointer-events-none"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-cobalt-900 via-cobalt-900/70 to-cobalt-900/20"></div>
-            <div class="relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
-              <div class="flex flex-row items-center gap-3 sm:gap-5">
-                <img src="covers/avatar.jpg" alt="Artist Avatar" class="w-12 h-12 sm:w-20 sm:h-20 rounded-xl object-cover border-2 border-white/80 shadow-md shrink-0">
+            <div class="hero-shade absolute inset-0 bg-gradient-to-t from-cobalt-900 via-cobalt-900/70 to-cobalt-900/20"></div>
+            <div class="hero-content relative p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
+              <div class="flex flex-row items-center gap-4 sm:gap-6 min-w-0">
+                <img src="covers/avatar.jpg" alt="Artist Avatar" class="w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-2xl object-cover border-2 border-white/80 shadow-xl shrink-0">
                 <div>
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cobalt-500/30 border border-cobalt-300/30 text-cobalt-100 text-[11px] font-semibold uppercase tracking-wider mb-1 sm:mb-2">
+                  <div class="hero-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cobalt-500/30 border border-cobalt-300/30 text-cobalt-100 text-[11px] font-semibold uppercase tracking-wider mb-1 sm:mb-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-check" class="lucide lucide-badge-check w-3.5 h-3.5 text-cobalt-300"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
                     <span>Independent Artist</span>
                   </div>
@@ -196,13 +203,13 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button type="button" id="heroShuffleBtn" title="Play a random track" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all active:scale-95">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" class="lucide lucide-shuffle w-4 h-4"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>
+              <div class="flex w-full sm:w-auto items-center gap-3 shrink-0">
+                <button type="button" id="heroShuffleBtn" title="Play a random track" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/15 transition-all active:scale-95">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" class="lucide lucide-shuffle w-5 h-5"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg>
                   <span>Shuffle</span>
                 </button>
-                <button type="button" id="heroPlayAllBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cool-500 hover:bg-cool-400 text-white font-semibold text-sm shadow-md shadow-cool-500/40 transition-all active:scale-95">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-4 h-4 fill-current"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                <button type="button" id="heroPlayAllBtn" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cool-500 hover:bg-cool-400 text-white font-semibold text-base shadow-md shadow-cool-500/40 transition-all active:scale-95">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" class="lucide lucide-play w-5 h-5 fill-current"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
                   <span>Play All</span>
                 </button>
 
@@ -215,7 +222,7 @@
             <div class="flex items-center justify-between gap-3 mb-4">
               <h2 class="display-title text-2xl sm:text-3xl text-slate-900 dark:text-white truncate">Releases &amp; Collections</h2>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">Click a release to filter</span>
+                <span id="releasesFilterHint" class="hidden sm:inline text-xs font-medium text-slate-500 dark:text-slate-400">Click a release to filter</span>
                 <div role="group" aria-label="Sort releases" class="inline-flex items-center rounded-full bg-slate-100 dark:bg-dark-raised border border-slate-200 dark:border-dark-line p-0.5">
                   <button type="button" data-sort-releases="newest" aria-pressed="true" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">Newest</button>
                   <button type="button" data-sort-releases="name" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors">Name</button>
@@ -236,7 +243,7 @@
             <div class="px-5 py-4 border-b border-slate-100 dark:border-dark-line flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
                 <h2 class="display-title text-2xl sm:text-3xl text-slate-900 dark:text-white">Tracks</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Your uploaded and hosted tracks ready to stream.</p>
+                <p id="tracksSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Your uploaded and hosted tracks ready to stream.</p>
               </div>
               <!-- Genre Filter Pills + Sort -->
               <div class="flex flex-wrap items-center gap-1.5">
@@ -291,7 +298,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Playlists</h1>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Curate sets for your listeners or organize your releases.</p>
+              <p id="playlistsSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Curate sets for your listeners or organize your releases.</p>
             </div>
             <button type="button" id="createPlaylistPageBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-cobalt-600 hover:bg-cobalt-700 text-white shadow-sm transition-colors self-start sm:self-auto">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -773,8 +780,6 @@
   <audio id="htmlAudio" preload="metadata" crossorigin="anonymous"></audio>
 
   <script>
-    const PUBLIC_LISTENER_ONLY = false;
-
     // ==================== SAFE DOM HELPERS ====================
     // An exported listener page has no admin controls, so a lookup can miss.
     const byId = (id) => document.getElementById(id);
@@ -845,7 +850,7 @@
     let analyserNode = null;
     let mediaSourceNode = null;
     let visualizerRaf = null;
-    let currentAccentRgb = '37, 99, 235';
+    let currentAccentRgb = '225, 29, 72';
     let synthInterval = null;
     let synthTimer = null;
     let synthStep = 0;
@@ -1196,7 +1201,12 @@
 
     function renderHeroStats() {
       document.getElementById('artistNameHeading').textContent = state.profile.name;
-      document.getElementById('artistBioHeading').textContent = state.profile.bio;
+      const bioEl = document.getElementById('artistBioHeading');
+      bioEl.textContent = state.profile.bio;
+      const bioText = String(state.profile.bio || '').trim();
+      if (PUBLIC_LISTENER_ONLY && (!bioText || bioText === DEFAULT_STATE.profile.bio)) {
+        bioEl.style.display = 'none';
+      }
       document.getElementById('heroTrackCount').textContent = `${state.tracks.length} track${state.tracks.length === 1 ? '' : 's'}`;
       const totalSeconds = state.tracks.reduce((sum, t) => sum + (Number(t.duration) || 0), 0);
       const totalMinutes = Math.round(totalSeconds / 60);
@@ -1775,7 +1785,7 @@
               <img src="${cover}" alt="${escapeHtml(pl.name)}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 dark:border-dark-line shrink-0" />
               <div class="min-w-0 flex-1">
                 <h3 class="text-base font-bold text-slate-900 dark:text-white truncate">${escapeHtml(pl.name)}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(pl.description || 'Custom playlist')}</p>
+                ${pl.description ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(pl.description)}</p>` : (artistMode && !PUBLIC_LISTENER_ONLY ? '<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Custom playlist</p>' : '')}
                 <div class="text-xs font-semibold text-cobalt-600 mt-2">${tracks.length} track${tracks.length === 1 ? '' : 's'}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -1915,10 +1925,10 @@
       list.innerHTML = pool.map(t => {
         const isCurrent = t.id === currentTrackId;
         return `
-          <button type="button" data-q-id="${t.id}" class="w-full flex items-center gap-3 p-2.5 rounded-xl text-left hover:bg-slate-50 dark:hover:bg-dark-raised/60 dark:bg-dark-raised/60 ${isCurrent ? 'bg-cobalt-50' : ''} transition-colors">
+          <button type="button" data-q-id="${t.id}" class="w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors ${isCurrent ? 'bg-cobalt-50 hover:bg-cobalt-100 dark:bg-cobalt-500/20 dark:hover:bg-cobalt-500/30' : 'hover:bg-slate-50 dark:hover:bg-dark-raised/60 dark:bg-dark-raised/60'}">
             <img src="${resolveCover(t.cover)}" alt="${escapeHtml(t.title)}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold truncate ${isCurrent ? 'text-cobalt-700' : 'text-slate-900 dark:text-white'}">${escapeHtml(t.title)}</div>
+              <div class="text-xs font-bold truncate ${isCurrent ? 'text-cobalt-700 dark:text-cobalt-300' : 'text-slate-900 dark:text-white'}">${escapeHtml(t.title)}</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.album || 'Single')}</div>
             </div>
             <span class="text-[11px] text-slate-400 tabular-nums">${formatTime(t.duration)}</span>
@@ -1966,6 +1976,10 @@
 
       if (PUBLIC_LISTENER_ONLY) {
         artistMode = false;
+        setDisp('themeToggleBtn', 'none');
+        setDisp('releasesFilterHint', 'none');
+        setDisp('tracksSubtitle', 'none');
+        setDisp('playlistsSubtitle', 'none');
         setDisp('modeSwitcherCard', 'none');
         setDisp('mobileModeBtn', 'none');
         setDisp('navShareBtn', 'none');
@@ -2064,7 +2078,7 @@
       container.innerHTML = state.playlists.map(pl => {
         const hasTrack = pl.trackIds.includes(trackId);
         return `
-          <button type="button" data-target-pl="${pl.id}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${hasTrack ? 'border-cobalt-600 bg-cobalt-50 text-cobalt-700' : 'border-slate-200 dark:border-dark-line hover:border-cobalt-300 text-slate-800 dark:text-slate-100'} text-sm font-medium transition-colors">
+          <button type="button" data-target-pl="${pl.id}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${hasTrack ? 'border-cobalt-600 dark:border-cobalt-400 bg-cobalt-50 dark:bg-cobalt-500/20 text-cobalt-700 dark:text-cobalt-300' : 'border-slate-200 dark:border-dark-line hover:border-cobalt-300 text-slate-800 dark:text-slate-100'} text-sm font-medium transition-colors">
             <span>${escapeHtml(pl.name)}</span>
             <span class="text-xs font-semibold">${hasTrack ? 'Added' : '+ Add'}</span>
           </button>
@@ -2599,19 +2613,21 @@
 
     let isDarkTheme = true;
     let hasSavedTheme = false;
-    try {
-      const savedTheme = localStorage.getItem('cobaltstream_theme_v2');
-      if (savedTheme === 'light') {
-        isDarkTheme = false;
-        hasSavedTheme = true;
-      } else if (savedTheme === 'dark') {
-        isDarkTheme = true;
-        hasSavedTheme = true;
+    if (!PUBLIC_LISTENER_ONLY) {
+      try {
+        const savedTheme = localStorage.getItem('cobaltstream_theme_v2');
+        if (savedTheme === 'light') {
+          isDarkTheme = false;
+          hasSavedTheme = true;
+        } else if (savedTheme === 'dark') {
+          isDarkTheme = true;
+          hasSavedTheme = true;
+        }
+      } catch (e) {}
+      if (!hasSavedTheme && window.matchMedia) {
+        // First visit in the studio: follow the light or dark setting of the phone or computer.
+        isDarkTheme = !window.matchMedia('(prefers-color-scheme: light)').matches;
       }
-    } catch (e) {}
-    if (!hasSavedTheme && window.matchMedia) {
-      // First visit: follow the light or dark setting of the phone or computer.
-      isDarkTheme = !window.matchMedia('(prefers-color-scheme: light)').matches;
     }
 
     // The address bar takes its colour from the page colour in the stylesheet.
@@ -2650,7 +2666,7 @@
       }
     }
 
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    on('themeToggleBtn', 'click', () => {
       applyTheme(!isDarkTheme, true);
     });
 
@@ -2853,6 +2869,10 @@
   "#navShareBtn",
   "#mobileNavUploadBtn",
   "#mobileNavShareBtn",
+  "#themeToggleBtn",
+  "#releasesFilterHint",
+  "#tracksSubtitle",
+  "#playlistsSubtitle",
   "#modeSwitcherCard",
   "#mobileModeBtn",
   "#headerUploadBtn",
