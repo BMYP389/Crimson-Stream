@@ -580,7 +580,11 @@
                 </div>
                 <div>
                   <label for="trackAlbumInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Release / EP</label>
-                  <input type="text" id="trackAlbumInput" placeholder="e.g. Singles 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white placeholder-slate-400 focus:border-cobalt-500 focus:ring-2 focus:ring-cobalt-500/20 text-sm outline-none">
+                  <select id="trackAlbumInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 focus:ring-2 focus:ring-cobalt-500/20 text-sm outline-none">
+                    <option value="">Choose a release</option>
+                    <option value="__new__">New album...</option>
+                  </select>
+                  <input type="text" id="trackNewAlbumInput" placeholder="Type the new album name" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white placeholder-slate-400 focus:border-cobalt-500 focus:ring-2 focus:ring-cobalt-500/20 text-sm outline-none">
                 </div>
                 <div>
                   <label for="trackGenreInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Genre</label>
@@ -853,7 +857,10 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="editTrackAlbumInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Release / EP</label>
-            <input type="text" id="editTrackAlbumInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
+            <select id="editTrackAlbumInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
+              <option value="__new__">New album...</option>
+            </select>
+            <input type="text" id="editTrackNewAlbumInput" placeholder="Type the new album name" class="hidden mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white placeholder-slate-400 focus:border-cobalt-500 text-sm outline-none">
           </div>
           <div>
             <label for="editTrackGenreInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Genre</label>
@@ -1634,6 +1641,8 @@
           }
         });
       });
+      // Keep the upload form's Release / EP list in step with the releases.
+      if (typeof renderAlbumOptions === 'function') renderAlbumOptions();
     }
 
     function renderGenreFilters() {
@@ -3297,7 +3306,7 @@
       editingTrackId = trackId;
       document.getElementById('editTrackTitleInput').value = track.title || '';
       document.getElementById('editTrackArtistInput').value = track.artist || '';
-      document.getElementById('editTrackAlbumInput').value = track.album || '';
+      renderEditAlbumOptions(track.album || '');
       document.getElementById('editTrackGenreInput').value = track.genre || '';
       document.getElementById('editTrackUrlInput').value = (track.audioUrl && track.audioUrl.startsWith('http')) ? track.audioUrl : '';
       openModal('editTrackModal');
@@ -3335,7 +3344,17 @@
       track.title = document.getElementById('editTrackTitleInput').value.trim() || track.title;
       const editedArtist = document.getElementById('editTrackArtistInput').value.trim();
       if (editedArtist) track.artist = editedArtist;
-      track.album = document.getElementById('editTrackAlbumInput').value.trim() || 'Singles';
+      const albumSelect = document.getElementById('editTrackAlbumInput');
+      let editedAlbum = albumSelect ? albumSelect.value.trim() : '';
+      if (editedAlbum === '__new__') {
+        editedAlbum = (document.getElementById('editTrackNewAlbumInput').value || '').trim();
+      }
+      if (!editedAlbum) editedAlbum = track.album || 'Singles';
+      // Use the exact spelling of an existing album, even if the case differs.
+      const inMain = state.tracks.some((t) => t.id === track.id);
+      const editPool = inMain ? state.tracks : variousState.tracks;
+      const matchedEditAlbum = editPool.map((t) => String(t.album || '').trim()).find((a) => a && a.toLowerCase() === editedAlbum.toLowerCase());
+      track.album = matchedEditAlbum || editedAlbum;
       track.genre = document.getElementById('editTrackGenreInput').value.trim() || 'Music';
       const newUrl = document.getElementById('editTrackUrlInput').value.trim();
       if (newUrl && (newUrl.startsWith('https://') || newUrl.startsWith('http://'))) {
@@ -3380,6 +3399,71 @@
     });
 
 
+    // Release / EP list: the albums that exist, plus an option to type a new one.
+    function albumNamesForPool(pool) {
+      const names = [];
+      pool.forEach((t) => {
+        const name = String(t.album || 'Singles').trim();
+        if (name && !names.some((n) => n.toLowerCase() === name.toLowerCase())) names.push(name);
+      });
+      return names;
+    }
+
+    function albumNamesForUpload() {
+      return albumNamesForPool(uploadTarget === 'various' ? variousState.tracks : state.tracks);
+    }
+
+    function syncEditNewAlbumInput() {
+      const select = byId('editTrackAlbumInput');
+      const box = byId('editTrackNewAlbumInput');
+      if (!select || !box) return;
+      const isNew = select.value === '__new__';
+      box.classList.toggle('hidden', !isNew);
+      if (isNew) box.focus();
+      else box.value = '';
+    }
+
+    function renderEditAlbumOptions(currentAlbum) {
+      const select = byId('editTrackAlbumInput');
+      if (!select) return;
+      const track = findTrackById(editingTrackId);
+      const inMain = !!track && state.tracks.some((t) => t.id === track.id);
+      const names = albumNamesForPool(inMain ? state.tracks : variousState.tracks);
+      const current = String(currentAlbum || '').trim();
+      if (current && !names.some((n) => n.toLowerCase() === current.toLowerCase())) names.push(current);
+      select.innerHTML = ['<option value="__new__">New album...</option>']
+        .concat(names.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`))
+        .join('');
+      const match = current ? Array.from(select.options).find((o) => o.value.toLowerCase() === current.toLowerCase()) : null;
+      select.value = match ? match.value : '__new__';
+      syncEditNewAlbumInput();
+      if (!match && current) byId('editTrackNewAlbumInput').value = current;
+    }
+    on('editTrackAlbumInput', 'change', syncEditNewAlbumInput);
+
+    function syncNewAlbumInput() {
+      const select = byId('trackAlbumInput');
+      const box = byId('trackNewAlbumInput');
+      if (!select || !box) return;
+      const isNew = select.value === '__new__';
+      box.classList.toggle('hidden', !isNew);
+      if (isNew) box.focus();
+      else box.value = '';
+    }
+
+    function renderAlbumOptions() {
+      const select = byId('trackAlbumInput');
+      if (!select) return;
+      const current = select.value;
+      select.innerHTML = ['<option value="">Choose a release</option>']
+        .concat(albumNamesForUpload().map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`))
+        .concat('<option value="__new__">New album...</option>')
+        .join('');
+      if (current && Array.from(select.options).some((o) => o.value === current)) select.value = current;
+      syncNewAlbumInput();
+    }
+    on('trackAlbumInput', 'change', syncNewAlbumInput);
+
     // Upload Form Logic
     on('uploadTrackForm', 'submit', async (e) => {
       e.preventDefault();
@@ -3387,7 +3471,19 @@
       const artist = document.getElementById('trackArtistInput').value.trim();
       if (!title || !artist) return;
 
-      const album = document.getElementById('trackAlbumInput').value.trim() || 'Singles 2026';
+      const albumField = document.getElementById('trackAlbumInput');
+      let album = albumField ? albumField.value.trim() : '';
+      if (album === '__new__') {
+        album = (document.getElementById('trackNewAlbumInput').value || '').trim();
+      }
+      if (!album) {
+        showToast('Choose a release or type a new album name');
+        return;
+      }
+      // Use the exact spelling of an existing album, even if the case differs.
+      const pool = uploadTarget === 'various' ? variousState.tracks : state.tracks;
+      const matchedAlbum = pool.map((t) => String(t.album || '').trim()).find((a) => a && a.toLowerCase() === album.toLowerCase());
+      if (matchedAlbum) album = matchedAlbum;
       const genre = document.getElementById('trackGenreInput').value;
 
       const presetIdx = COVERS.indexOf(selectedPresetCover);
@@ -3440,6 +3536,7 @@
 
       // Reset form
       e.target.reset();
+      renderAlbumOptions();
 
       renderAll();
       switchView(uploadTarget === 'various' ? 'various' : 'home');
@@ -3571,6 +3668,7 @@
       const variousTab = byId('destTabVarious');
       if (mainTab) mainTab.className = target === 'main' ? activeCls : idleCls;
       if (variousTab) variousTab.className = target === 'various' ? activeCls : idleCls;
+      renderAlbumOptions();
     }
     on('destTabMain', 'click', () => setUploadTarget('main'));
     on('destTabVarious', 'click', () => setUploadTarget('various'));
@@ -3873,6 +3971,7 @@
     // First paint for the admin side. The main script runs before this block.
     renderPresetCovers();
     updateShareUrlField();
+    renderAlbumOptions();
 
   </script>
 
