@@ -864,7 +864,15 @@
           </div>
           <div>
             <label for="editTrackGenreInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Genre</label>
-            <input type="text" id="editTrackGenreInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
+            <select id="editTrackGenreInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-dark-lineStrong bg-white dark:bg-dark-raised text-slate-900 dark:text-white focus:border-cobalt-500 text-sm outline-none">
+              <option value="Electronic">Electronic</option>
+              <option value="Ambient">Ambient</option>
+              <option value="Indie">Indie</option>
+              <option value="Synthwave">Synthwave</option>
+              <option value="Pop">Pop</option>
+              <option value="Hip-Hop">Hip-Hop</option>
+              <option value="Acoustic">Acoustic</option>
+            </select>
           </div>
         </div>
         <div>
@@ -3307,7 +3315,16 @@
       document.getElementById('editTrackTitleInput').value = track.title || '';
       document.getElementById('editTrackArtistInput').value = track.artist || '';
       renderEditAlbumOptions(track.album || '');
-      document.getElementById('editTrackGenreInput').value = track.genre || '';
+      const genreSelect = document.getElementById('editTrackGenreInput');
+      const currentGenre = String(track.genre || '').trim();
+      if (currentGenre && !Array.from(genreSelect.options).some((o) => o.value.toLowerCase() === currentGenre.toLowerCase())) {
+        const extra = document.createElement('option');
+        extra.value = currentGenre;
+        extra.textContent = currentGenre;
+        genreSelect.appendChild(extra);
+      }
+      const genreMatch = currentGenre ? Array.from(genreSelect.options).find((o) => o.value.toLowerCase() === currentGenre.toLowerCase()) : null;
+      genreSelect.value = genreMatch ? genreMatch.value : 'Electronic';
       document.getElementById('editTrackUrlInput').value = (track.audioUrl && track.audioUrl.startsWith('http')) ? track.audioUrl : '';
       openModal('editTrackModal');
     }
@@ -3355,7 +3372,8 @@
       const editPool = inMain ? state.tracks : variousState.tracks;
       const matchedEditAlbum = editPool.map((t) => String(t.album || '').trim()).find((a) => a && a.toLowerCase() === editedAlbum.toLowerCase());
       track.album = matchedEditAlbum || editedAlbum;
-      track.genre = document.getElementById('editTrackGenreInput').value.trim() || 'Music';
+      const editedGenre = document.getElementById('editTrackGenreInput').value.trim();
+      track.genre = editedGenre || 'Electronic';
       const newUrl = document.getElementById('editTrackUrlInput').value.trim();
       if (newUrl && (newUrl.startsWith('https://') || newUrl.startsWith('http://'))) {
         track.audioType = 'url';
