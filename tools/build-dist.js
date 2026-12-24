@@ -79,6 +79,7 @@ const COPIES = [
   '404.html',
   'manifest.webmanifest',
   'sw.js',
+  'embed.html',
   'music.json',
   'tracks/share-pages.json',
   'assets',

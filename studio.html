@@ -422,7 +422,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <input type="text" id="shareUrlInput" readonly="" value="https://music.yourstudio.com/?artist=your-studio" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-raised/60 border border-slate-200 dark:border-dark-line text-xs font-mono text-slate-700 dark:text-slate-200 outline-none">
+                <input type="text" id="shareUrlInput" readonly="" value="https://bmyp389.github.io/Crimson-Stream/" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-raised/60 border border-slate-200 dark:border-dark-line text-xs font-mono text-slate-700 dark:text-slate-200 outline-none">
                 <button type="button" id="copyShareUrlBtn" class="px-4 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-semibold transition-colors shrink-0">
                   Copy
                 </button>
@@ -441,7 +441,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <input type="text" id="embedCodeInput" readonly="" value="&lt;iframe src=&quot;https://music.yourstudio.com/embed&quot; width=&quot;100%&quot; height=&quot;380&quot; frameborder=&quot;0&quot; allow=&quot;autoplay&quot;&gt;&lt;/iframe&gt;" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-raised/60 border border-slate-200 dark:border-dark-line text-xs font-mono text-slate-700 dark:text-slate-200 outline-none">
+                <input type="text" id="embedCodeInput" readonly="" value="&lt;iframe src=&quot;https://bmyp389.github.io/Crimson-Stream/embed.html&quot; title=&quot;Crimson Stream player&quot; width=&quot;100%&quot; height=&quot;380&quot; style=&quot;border:0&quot; allow=&quot;autoplay&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-dark-raised/60 border border-slate-200 dark:border-dark-line text-xs font-mono text-slate-700 dark:text-slate-200 outline-none">
                 <button type="button" id="copyEmbedBtn" class="px-4 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-semibold transition-colors shrink-0">
                   Copy
                 </button>
@@ -874,6 +874,20 @@
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    const LIVE_SITE_URL = 'https://bmyp389.github.io/Crimson-Stream/';
+    function siteBaseUrl() {
+      const link = document.querySelector('link[rel="canonical"]');
+      const raw = link && link.href ? link.href : LIVE_SITE_URL;
+      try {
+        const url = new URL(raw);
+        if (/\.html?$/i.test(url.pathname)) url.pathname = url.pathname.replace(/[^/]*$/, '');
+        if (!url.pathname.endsWith('/')) url.pathname += '/';
+        return url.origin + url.pathname;
+      } catch (e) {
+        return LIVE_SITE_URL;
+      }
     }
 
     function showToast(msg) {
@@ -1542,30 +1556,63 @@
     }
 
     function trackShareLink(id) {
-      const base = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-        ? window.location.origin + window.location.pathname.replace(/[^/]*\.html$/, '')
-        : 'https://bmyp389.github.io/Crimson-Stream/';
-      if (sharePageIds && sharePageIds.has(id)) {
-        return `${base}tracks/${encodeURIComponent(id)}.html`;
-      }
-      return `${base}?track=${encodeURIComponent(id)}`;
+      return `${siteBaseUrl()}tracks/${encodeURIComponent(id)}.html`;
+    }
+
+    function playlistShareLink(id) {
+      return `${siteBaseUrl()}playlists/${encodeURIComponent(id)}.html`;
     }
 
     function shareTrack(id) {
       copyText(trackShareLink(id), 'Track link');
     }
 
+    function sharePlaylist(id) {
+      const pl = state.playlists.find(p => p.id === id);
+      copyText(playlistShareLink(id), pl ? `Link for "${pl.name}"` : 'Playlist link');
+    }
+
     let sharedTrackOpened = false;
-    function openSharedTrackFromUrl() {
+    function openSharedLinkFromUrl() {
       if (sharedTrackOpened) return;
-      let id = null;
-      try {
-        id = new URLSearchParams(window.location.search).get('track');
-      } catch (e) {}
-      if (!id) return;
-      const track = findTrackById(id);
+      let params = null;
+      try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+      const playlistId = params.get('playlist');
+      const trackId = params.get('track');
+      if (playlistId) {
+        const pl = state.playlists.find(p => p.id === playlistId);
+        if (!pl) {
+          if (PUBLIC_LISTENER_ONLY) showToast('This playlist is not available');
+          return;
+        }
+        const list = pl.trackIds.map(id => findTrackById(id)).filter(Boolean);
+        sharedTrackOpened = true;
+        activePlaylistId = pl.id;
+        const preferred = trackId ? list.find(t => t.id === trackId) : null;
+        const first = preferred || list[0] || null;
+        currentTrackId = first ? first.id : null;
+        currentTime = 0;
+        isPlaying = false;
+        if (first && (first.audioType === 'blob' || first.audioType === 'url') && first.audioUrl && htmlAudio.src !== first.audioUrl) {
+          htmlAudio.src = first.audioUrl;
+        }
+        renderPlayerBar();
+        renderTracks();
+        switchView('playlists');
+        const card = Array.from(document.querySelectorAll('[data-playlist-card]'))
+          .find(el => el.getAttribute('data-playlist-card') === pl.id);
+        if (card) {
+          card.classList.add('ring-2', 'ring-cobalt-500');
+          card.scrollIntoView({ block: 'center' });
+        }
+        if (list.length === 0) showToast('This playlist has no tracks yet');
+        return;
+      }
+      if (!trackId) return;
+      const track = findTrackById(trackId);
       if (!track) return;
       sharedTrackOpened = true;
+      activePlaylistId = null;
       currentTrackId = track.id;
       currentTime = 0;
       isPlaying = false;
@@ -1656,16 +1703,16 @@
     }
 
     function mediaArtwork(track) {
-      const base = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-        ? window.location.origin + window.location.pathname.replace(/[^/]*\.html$/, '')
-        : 'https://bmyp389.github.io/Crimson-Stream/';
-      if (sharePageIds && sharePageIds.has(track.id)) {
-        return [{ src: `${base}covers/${encodeURIComponent(track.id)}.jpg`, sizes: '1200x630', type: 'image/jpeg' }];
+      const cover = resolveCover(track && track.cover);
+      if (!cover) return [];
+      if (typeof cover === 'string' && cover.startsWith('data:image/')) {
+        return [{ src: cover, type: 'image/jpeg' }];
       }
-      if (track.cover && track.cover.startsWith('data:image/')) {
-        return [{ src: track.cover, type: 'image/jpeg' }];
+      try {
+        return [{ src: new URL(cover, siteBaseUrl()).href }];
+      } catch (e) {
+        return [];
       }
-      return [];
     }
 
     let mediaSessionTrackId = null;
@@ -1748,7 +1795,7 @@
         const tracks = pl.trackIds.map(id => findTrackById(id)).filter(Boolean);
         const cover = resolveCover(tracks[0]?.cover);
         return `
-          <div class="bg-white dark:bg-dark-panel rounded-2xl border border-slate-200 dark:border-dark-line dark:border-white/10 shadow-sm p-5 flex flex-col justify-between gap-4">
+          <div data-playlist-card="${escapeHtml(pl.id)}" class="bg-white dark:bg-dark-panel rounded-2xl border border-slate-200 dark:border-dark-line dark:border-white/10 shadow-sm p-5 flex flex-col justify-between gap-4">
             <div class="flex items-start gap-4">
               <img src="${cover}" alt="${escapeHtml(pl.name)}" class="w-20 h-20 rounded-xl object-cover border border-slate-200 dark:border-dark-line shrink-0" />
               <div class="min-w-0 flex-1">
@@ -1758,6 +1805,7 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 ${artistMode && !PUBLIC_LISTENER_ONLY ? `<button type="button" data-edit-pl="${pl.id}" aria-label="Edit playlist ${escapeHtml(pl.name)}" title="Edit playlist" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-dark-raised hover:bg-slate-200 dark:hover:bg-dark-raisedHover text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors"><i data-lucide="pencil" class="w-4 h-4"></i></button>` : ''}
+                <button type="button" data-share-pl="${escapeHtml(pl.id)}" aria-label="Share playlist ${escapeHtml(pl.name)}" title="Share playlist" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-dark-raised hover:bg-slate-200 dark:hover:bg-dark-raisedHover text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors"><i data-lucide="share-2" class="w-4 h-4"></i></button>
                 <button type="button" data-download-m3u="${pl.id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-cobalt-50 dark:bg-cobalt-500/20 hover:bg-cobalt-100 dark:hover:bg-cobalt-500/30 text-cobalt-700 dark:text-cobalt-300 text-xs font-semibold transition-colors" title="Download .m3u playlist">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>.m3u</span>
@@ -1781,6 +1829,9 @@
 
       grid.querySelectorAll('[data-edit-pl]').forEach(btn => {
         btn.addEventListener('click', () => openEditPlaylist(btn.getAttribute('data-edit-pl')));
+      });
+      grid.querySelectorAll('[data-share-pl]').forEach(btn => {
+        btn.addEventListener('click', () => sharePlaylist(btn.getAttribute('data-share-pl')));
       });
 
       grid.querySelectorAll('[data-play-pl]').forEach(btn => {
@@ -2562,12 +2613,12 @@
         state = { ...embeddedCatalog, playlists };
         currentTrackId = state.tracks[0]?.id || null;
         renderAll();
-        openSharedTrackFromUrl();
+        openSharedLinkFromUrl();
         resumeFromSaved();
         return;
       }
       if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') {
-        openSharedTrackFromUrl();
+        openSharedLinkFromUrl();
         resumeFromSaved();
         return;
       }
@@ -2587,7 +2638,7 @@
         }
       } catch (e) {}
       renderAll();
-      openSharedTrackFromUrl();
+      openSharedLinkFromUrl();
       resumeFromSaved();
     }
 
@@ -2877,10 +2928,12 @@
     function updateShareUrlField() {
       const shareUrlField = byId('shareUrlInput');
       if (!shareUrlField) return;
-      const slug = state.profile.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'artist';
-      shareUrlField.value = (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-        ? window.location.href
-        : `https://bmyp389.github.io/Crimson-Stream/?artist=${slug}`;
+      const base = siteBaseUrl();
+      shareUrlField.value = base;
+      const embedField = byId('embedCodeInput');
+      if (embedField) {
+        embedField.value = `<iframe src="${base}embed.html" title="Crimson Stream player" width="100%" height="380" style="border:0" allow="autoplay" loading="lazy"></iframe>`;
+      }
     }
     function compressCoverDataUrl(dataUrl, maxSize = 400, quality = 0.80) {
       if (!dataUrl || typeof dataUrl !== 'string') return Promise.resolve('preset:0');

@@ -95,6 +95,59 @@ if (!fs.existsSync(distPath)) {
 
   if (dist.includes('data-lucide-lib')) ok('dist/index.html loads the local icon script');
   else fail('dist/index.html does not load the local icon script');
+
+  const embedPath = path.join(root, 'dist', 'embed.html');
+  if (fs.existsSync(embedPath)) {
+    const embed = fs.readFileSync(embedPath, 'utf8');
+    const embedLoads = [...embed.matchAll(/<(script|link)\b([^>]*)>/gi)]
+      .filter((m) => !/rel="(canonical|alternate|dns-prefetch)"/i.test(m[2]))
+      .map((m) => /(?:src|href)="(https?:\/\/[^"]+)"/i.exec(m[2]))
+      .filter(Boolean)
+      .map((m) => m[1]);
+    if (embedLoads.length === 0) ok('dist/embed.html loads no file from another site');
+    else fail('dist/embed.html loads from another site: ' + embedLoads.join(', '));
+    if (embed.includes('./music.json')) ok('dist/embed.html reads the local catalog');
+    else fail('dist/embed.html does not read music.json');
+  } else {
+    fail('dist/embed.html is missing');
+  }
+
+  let music = { tracks: [], playlists: [] };
+  try {
+    music = JSON.parse(read('music.json'));
+  } catch (e) {
+    fail('music.json is not valid JSON');
+  }
+  const musicTracks = Array.isArray(music.tracks) ? music.tracks : [];
+  const musicPlaylists = Array.isArray(music.playlists) ? music.playlists : [];
+  const pages = [
+    ...musicTracks.map((t) => ({ rel: 'tracks/' + t.id + '.html', query: '?track=', id: t.id })),
+    ...musicPlaylists.map((p) => ({ rel: 'playlists/' + p.id + '.html', query: '?playlist=', id: p.id }))
+  ];
+  const missingPages = [];
+  const badPages = [];
+  for (const page of pages) {
+    const file = path.join(root, 'dist', page.rel);
+    if (!fs.existsSync(file)) {
+      missingPages.push(page.rel);
+      continue;
+    }
+    const text = fs.readFileSync(file, 'utf8');
+    if (!text.includes('property="og:title"') || !text.includes('property="og:image"') || !text.includes('name="twitter:card"') || !text.includes(page.query)) {
+      badPages.push(page.rel);
+    }
+  }
+  if (missingPages.length === 0) ok('dist has ' + musicTracks.length + ' track share page(s) and ' + musicPlaylists.length + ' playlist share page(s)');
+  else fail('share pages missing: ' + missingPages.join(', '));
+  if (badPages.length === 0) ok('share pages have preview tags and open the listener page');
+  else fail('share pages are incomplete: ' + badPages.join(', '));
+
+  const placeholderUses = [];
+  if (studio.includes('music.yourstudio.com')) placeholderUses.push('studio.html');
+  if (dist.includes('music.yourstudio.com')) placeholderUses.push('dist/index.html');
+  if (fs.existsSync(embedPath) && fs.readFileSync(embedPath, 'utf8').includes('music.yourstudio.com')) placeholderUses.push('dist/embed.html');
+  if (placeholderUses.length === 0) ok('no example share address remains');
+  else fail('example share address remains in: ' + placeholderUses.join(', '));
 }
 
 // 4. The files the page needs are in place.
