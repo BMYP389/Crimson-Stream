@@ -5,11 +5,34 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
-const SITE = 'https://bmyp389.github.io/Crimson-Stream/';
 
 function fail(message) {
   console.error('share pages failed: ' + message);
   process.exit(1);
+}
+
+// The listener page and preview pages share one site address: the canonical link.
+function readSiteBase() {
+  const studioPath = path.join(root, 'studio.html');
+  if (!fs.existsSync(studioPath)) fail('studio.html is missing');
+  const html = fs.readFileSync(studioPath, 'utf8');
+  const link = /<link\b[^>]*\brel=["']canonical["'][^>]*>/i.exec(html);
+  const href = link && /\bhref=["']([^"']+)["']/i.exec(link[0]);
+  if (!href) fail('studio.html needs a canonical link with an href');
+  let url;
+  try {
+    url = new URL(href[1]);
+  } catch (err) {
+    fail('studio.html canonical link is not a full address: ' + href[1]);
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    fail('studio.html canonical link must start with http:// or https://');
+  }
+  url.search = '';
+  url.hash = '';
+  if (/\.html?$/i.test(url.pathname)) url.pathname = url.pathname.replace(/[^/]*$/, '');
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  return url.origin + url.pathname;
 }
 
 function escapeHtml(value) {
@@ -33,13 +56,13 @@ function encodedPath(value) {
   return String(value || '').replace(/^\.?\//, '').split('/').map(encodeURIComponent).join('/');
 }
 
-function imageFor(cover, alt) {
+function imageFor(siteBase, cover, alt) {
   const value = String(cover || '').trim();
   let rel = value.replace(/^\.?\//, '');
   if (!rel || /^data:/i.test(rel) || /^preset:/i.test(rel)) rel = 'og-image.jpg';
   const ext = path.extname(rel).toLowerCase();
   const type = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-  return { url: SITE + encodedPath(rel), type: type, alt: alt };
+  return { url: siteBase + encodedPath(rel), type: type, alt: alt };
 }
 
 function sharePage(options) {
@@ -115,6 +138,7 @@ function main() {
     fail('music.json is not valid JSON');
   }
 
+  const siteBase = readSiteBase();
   const artist = (music.artist && music.artist.name) || 'P389';
   const tracks = Array.isArray(music.tracks) ? music.tracks : [];
   const playlists = Array.isArray(music.playlists) ? music.playlists : [];
@@ -137,9 +161,9 @@ function main() {
       kind: 'track',
       title: title,
       description: description,
-      shareUrl: SITE + 'tracks/' + encodeURIComponent(id) + '.html',
+      shareUrl: siteBase + 'tracks/' + encodeURIComponent(id) + '.html',
       listenerPath: '../?track=' + encodeURIComponent(id),
-      image: imageFor(track.cover, (track.title || 'Track') + ' cover art')
+      image: imageFor(siteBase, track.cover, (track.title || 'Track') + ' cover art')
     });
     fs.writeFileSync(path.join(tracksDir, id + '.html'), page);
   }
@@ -165,9 +189,9 @@ function main() {
       kind: 'playlist',
       title: name + ' — ' + artist,
       description: description,
-      shareUrl: SITE + 'playlists/' + encodeURIComponent(id) + '.html',
+      shareUrl: siteBase + 'playlists/' + encodeURIComponent(id) + '.html',
       listenerPath: '../?playlist=' + encodeURIComponent(id),
-      image: imageFor(cover, name + ' playlist cover art')
+      image: imageFor(siteBase, cover, name + ' playlist cover art')
     });
     fs.writeFileSync(path.join(playlistsDir, id + '.html'), page);
   }
