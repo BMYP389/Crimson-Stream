@@ -1,0 +1,13 @@
+{
+  "name": "crimson-stream",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crimson Stream: the P389 music page.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BMYP389/Crimson-Stream.git"
+  },
+  "scripts": {
+    "check": "node tools/check-media.js"
+  }
+}

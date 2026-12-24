@@ -1,0 +1,118 @@
+{
+  "artist": {
+    "name": "P389",
+    "bio": "Original tracks, demos, and releases — hosted and streamed directly."
+  },
+  "tracks": [
+    {
+      "id": "trk-1796111994917",
+      "title": "Crimson Winter : Side B",
+      "album": "Crimson Winter",
+      "genre": "Electronic",
+      "duration": 174,
+      "cover": "covers/tracks/trk-1796111994917.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Crimson%20Winter%20-%20Side%20B.mp3"
+    },
+    {
+      "id": "trk-1796111922837",
+      "title": "Crimson Winter : Side A",
+      "album": "Crimson Winter",
+      "genre": "Electronic",
+      "duration": 178,
+      "cover": "covers/tracks/trk-1796111922837.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Crimson%20Winter%20-%20Side%20A.mp3"
+    },
+    {
+      "id": "trk-1795616678794",
+      "title": "Whisper Out Your Name",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 178,
+      "cover": "covers/tracks/trk-1795616678794.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Whisper%20Out%20Your%20Name.mp3"
+    },
+    {
+      "id": "trk-1795616474847",
+      "title": "The Ghost In The Glass",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 178,
+      "cover": "covers/tracks/trk-1795616474847.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/The%20Ghost%20in%20the%20Glass.mp3"
+    },
+    {
+      "id": "trk-1795616303438",
+      "title": "Prisoner Of My Mind",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 180,
+      "cover": "covers/tracks/trk-1795616303438.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Prisoner%20of%20My%20Mind.mp3"
+    },
+    {
+      "id": "trk-1795615864169",
+      "title": "Numb Without You",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 179,
+      "cover": "covers/tracks/trk-1795615864169.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Numb%20Without%20You.mp3"
+    },
+    {
+      "id": "trk-1795615577665",
+      "title": "Neon Rose",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 182,
+      "cover": "covers/tracks/trk-1795615577665.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Neon%20Rose.mp3"
+    },
+    {
+      "id": "trk-1795615348815",
+      "title": "Cracking The Code",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 179,
+      "cover": "covers/tracks/trk-1795615348815.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Cracking%20the%20Code.mp3"
+    },
+    {
+      "id": "trk-1795615282444",
+      "title": "Branching Out",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 182,
+      "cover": "covers/tracks/trk-1795615282444.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Branching%20Out.mp3"
+    },
+    {
+      "id": "trk-1795614920234",
+      "title": "Bottle Of Rye",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 178,
+      "cover": "covers/tracks/trk-1795614920234.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/Bottle%20of%20Rye.mp3"
+    },
+    {
+      "id": "trk-1795614840454",
+      "title": "All Alone",
+      "album": "I AM P389",
+      "genre": "Electronic",
+      "duration": 181,
+      "cover": "covers/tracks/trk-1795614840454.jpg",
+      "audioType": "url",
+      "audioUrl": "https://pub-ede4a0c3c1b74b698941596e2d1c8336.r2.dev/All%20Alone.mp3"
+    }
+  ]
+}
